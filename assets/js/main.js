@@ -138,6 +138,10 @@
       'rag.link.app': 'Open Live App →',
       'rag.link.demo': 'Watch Videos →',
       'rag.link.docs': 'Read Docs →',
+      'demo-videos.title': 'Demo Videos — RAG Receptionist',
+      'demo-videos.desc': 'Screen recordings of the live deployment at <code>https://4-198-105-128.sslip.io</code>. Each shows the retrieval agent answering with citations, then a real trilingual call with its transcript, share page, and connector inventory.',
+      'tour-videos.title': 'Extended Tour — RAG Receptionist',
+      'tour-videos.desc': 'A 4:20 narrated walkthrough of the entire app with captions in English and Mandarin. Covers calls, chat, connectors, email, calendar, metrics, sheet, MCP, escalations, and knowledge.',
       'footer': 'tngdev9 · Built on Azure · Links valid until 2036',
       'footer.source': 'Demo data only — no production credentials',
       'lang.en': 'EN',
@@ -166,6 +170,21 @@
       'card.arch.title': '📐 架构文档',
       'card.arch.desc': '实测 Azure 架构：负载均衡器标准版、Caddy、自托管 LiveKit、Postgres 16 RAG、Docker 与 Azure Blob 永久分享链接。',
       'card.arch.link': '阅读文档 →',
+      'rag.link.app': 'Open Live App →',
+      'rag.link.demo': 'Watch Videos →',
+      'rag.link.docs': 'Read Docs →',
+      'demo-videos.title': 'Demo Videos — RAG Receptionist',
+      'demo-videos.desc': 'Screen recordings of the live deployment at <code>https://4-198-105-128.sslip.io</code>. Each shows the retrieval agent answering with citations, then a real trilingual call with its transcript, share page, and connector inventory.',
+      'tour-videos.title': 'Extended Tour — RAG Receptionist',
+      'tour-videos.desc': 'A 4:20 narrated walkthrough of the entire app with captions in English and Mandarin. Covers calls, chat, connectors, email, calendar, metrics, sheet, MCP, escalations, and knowledge.',
+      'rag.demo.en.title': 'English Demo',
+      'rag.demo.en.desc': 'Full English UI. RAG question in English with citation chips, trilingual call transcript (EN → 普通话 → Filipino), share page publish, connectors, and the <code>EN</code> toggle.',
+      'rag.demo.zh.title': 'Mandarin Demo',
+      'rag.demo.zh.desc': 'Full Chinese UI, captions and title cards in Mandarin. RAG question asked in Chinese (<q>订单可以分批发货吗？仓库分别在哪里？</q>) with the answer coming back in Chinese from English source records.',
+      'tour.en.title': 'Extended Tour — English',
+      'tour.en.desc': '4:21 narrated walkthrough with English captions and TTS narration.',
+      'tour.zh.title': 'Extended Tour — 中文',
+      'tour.zh.desc': '4:20 中文旁白漫游。通话 → 问答 → 连接器 → 邮件 → 日历 → 指标 → 表格 → MCP → 升级 → 知识库。',
       'links.kicker': '在线链接',
       'links.title': '生产环境端点',
       'link.app': '🌐 在线应用',
@@ -312,6 +331,16 @@
         } else {
           el.textContent = dict[key];
         }
+      }
+    });
+
+    // Filter videos by language: show only videos matching current language
+    document.querySelectorAll('.video-card').forEach(card => {
+      const cardLang = card.getAttribute('data-lang');
+      if (cardLang === lang) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
       }
     });
 
