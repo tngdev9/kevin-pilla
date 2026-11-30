@@ -292,9 +292,10 @@
 
   // Theme
   const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    htmlEl.setAttribute('data-theme', savedTheme);
-  }
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = savedTheme ? savedTheme === 'dark' : systemDark;
+  htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
   themeToggle.addEventListener('click', () => {
     const dark = htmlEl.getAttribute('data-theme') === 'dark';
     htmlEl.setAttribute('data-theme', dark ? 'light' : 'dark');
