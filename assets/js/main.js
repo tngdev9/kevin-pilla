@@ -120,6 +120,12 @@
       'lang.en': 'EN',
       'lang.zh': '中文',
       'lang.switch': 'Switch language',
+      '404.kicker': 'Page Not Found',
+      '404.title': 'Page Not Found',
+      '404.desc': 'The page you\'re looking for doesn\'t exist. Redirecting to the home page&hellip;',
+      '404.gohome': 'Go to Home',
+      '404.gohomedesc': 'Click below to return to the tngdev9 portfolio home page.',
+      '404.btn.home': 'Home Page',
       'site.kicker': 'tngdev9 · Portfolio',
       'site.title': 'Building on Azure & Beyond',
       'site.sub': 'AI voice receptionists, cloud infrastructure, RAG systems, and software engineering projects. Live demos, documentation, and open-source code.',
@@ -250,6 +256,12 @@
       'lang.en': 'EN',
       'lang.zh': '中文',
       'lang.switch': '切换语言',
+      '404.kicker': '页面未找到',
+      '404.title': '页面未找到',
+      '404.desc': '您查找的页面不存在。正在重定向到主页&hellip;',
+      '404.gohome': '返回主页',
+      '404.gohomedesc': '点击下方按钮返回 tngdev9 作品集主页。',
+      '404.btn.home': '主页',
     }
   };
 
