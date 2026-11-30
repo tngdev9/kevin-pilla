@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RAG Receptionist — a multilingual AI voice receptionist on Azure. Live demo, documentation, and architecture.">
-<title data-i18n="hero.title">RAG Receptionist — DeskRoute Portfolio</title>
+<meta name="description" content="tngdev9 — AI, cloud, and software engineering projects. Portfolio, demos, and documentation.">
+<title data-i18n="site.title">tngdev9 Portfolio</title>
 <link rel="preconnect" href="https://ragrecepshare7054.blob.core.windows.net">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="topbar">
-  <a href="/" class="brand" aria-label="RAG Receptionist home"><span class="dot" aria-hidden="true"></span>RAG Receptionist</a>
+  <a href="/" class="brand" aria-label="tngdev9 home"><span class="dot" aria-hidden="true"></span>tngdev9</a>
   <nav class="nav" aria-label="Main navigation">
     <a href="/" data-i18n="nav.home">Home</a>
-    <a href="/demo.html" data-i18n="nav.demo">Demo Videos</a>
+    <a href="/projects.html" data-i18n="nav.projects">Projects</a>
     <a href="/docs.html" data-i18n="nav.docs">Documentation</a>
-    <a href="https://4-198-105-128.sslip.io" target="_blank" rel="noopener" data-i18n="nav.live">Live App →</a>
+    <a href="https://github.com/tngdev9" target="_blank" rel="noopener" data-i18n="nav.github">GitHub →</a>
   </nav>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌓</button>
   <div class="lang-dropdown" id="langDropdown">
@@ -30,38 +30,33 @@
 
 <main>
   <section class="hero">
-    <div class="kicker" data-i18n="hero.kicker">DeskRoute Portfolio · Pacific Bridge Trading</div>
-    <h1 data-i18n="hero.title">RAG Receptionist</h1>
-    <p class="sub" data-i18n-html="hero.sub">A multilingual (EN / 中文 / Filipino) AI voice receptionist on Azure — self-hosted LiveKit, Postgres RAG, and permanent call archives served from Azure Blob.</p>
+    <div class="kicker" data-i18n="hero.kicker">tngdev9 · Portfolio</div>
+    <h1 data-i18n="hero.title">Building on Azure & Beyond</h1>
+    <p class="sub" data-i18n="hero.sub">AI voice receptionists, cloud infrastructure, RAG systems, and software engineering projects. Live demos, documentation, and open-source code.</p>
     <div class="hero-actions">
-      <a href="/demo.html" class="btn btn-primary" data-i18n="hero.demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> Watch Demo</a>
-      <a href="https://4-198-105-128.sslip.io" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero.live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Open Live App</a>
+      <a href="/projects.html" class="btn btn-primary" data-i18n="hero.projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> View Projects</a>
+      <a href="https://github.com/tngdev9" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero.github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.8m0 0L9 16m-9 9l7.3-4m-7.3-4L9 16"/><circle cx="12" cy="9" r="2"/></svg> GitHub</a>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker" data-i18n="whats.kicker">What&rsquo;s here</div>
-        <h2 data-i18n="whats.title">Live deployment, recordings, and docs</h2>
-        <p data-i18n="whats.desc">Everything you need to evaluate the deployment: the as-built Azure architecture, a downloadable PDF, two screen-recorded demo videos, and an extended tour of the live app.</p>
+        <div class="kicker" data-i18n="featured.kicker">Featured Project</div>
+        <h2 data-i18n="featured.title">RAG Receptionist</h2>
+        <p data-i18n="featured.desc">A multilingual (EN / 中文 / Filipino) AI voice receptionist on Azure — self-hosted LiveKit, Postgres RAG, and permanent call archives served from Azure Blob.</p>
       </div>
-      <div class="grid grid-3">
-        <article class="card">
-          <h3 data-i18n="card.demo.title">🎬 Demo Videos</h3>
-          <p data-i18n="card.demo.desc">Two 55-second screen recordings of the live deployment: the retrieval agent answering with citations, then a real trilingual call with its transcript, share page, and connector inventory.</p>
-          <a href="/demo.html" class="btn btn-outline" style="font-size:13px; padding:8px 16px;" data-i18n="card.demo.link">Watch videos →</a>
-        </article>
-        <article class="card">
-          <h3 data-i18n="card.tour.title">🗺️ Extended Tour</h3>
-          <p data-i18n="card.tour.desc">A 4:20 narrated walkthrough of the entire app with captions in English and Mandarin. Covers calls, chat, connectors, email, calendar, metrics, MCP, and escalations.</p>
-          <a href="/demo.html#tour" class="btn btn-outline" style="font-size:13px; padding:8px 16px;" data-i18n="card.tour.link">Watch tour →</a>
-        </article>
-        <article class="card">
-          <h3 data-i18n="card.arch.title">📐 Architecture</h3>
-          <p data-i18n="card.arch.desc">As-built Azure architecture: Load Balancer Standard, Caddy, self-hosted LiveKit, Postgres 16 RAG, Docker, and Azure Blob storage for permanent call share links.</p>
-          <a href="/docs.html" class="btn btn-outline" style="font-size:13px; padding:8px 16px;" data-i18n="card.arch.link">Read docs →</a>
-        </article>
+      <div class="grid grid-2">
+        <a href="/projects.html#rag-receptionist" class="card link-card">
+          <h3 data-i18n="featured.demo.title">🎬 Demo Videos</h3>
+          <p data-i18n="featured.demo.desc">Screen recordings of the live deployment: retrieval agent, trilingual call, share page, connectors.</p>
+          <span class="badge" data-i18n="badge.video">Video</span>
+        </a>
+        <a href="/docs.html" class="card link-card">
+          <h3 data-i18n="featured.docs.title">📐 Architecture</h3>
+          <p data-i18n="featured.docs.desc">Single-VM Azure deployment: Load Balancer, Caddy, LiveKit, Postgres, Blob storage.</p>
+          <span class="badge" data-i18n="badge.docs">Docs</span>
+        </a>
       </div>
     </div>
   </section>
@@ -69,65 +64,37 @@
   <section class="section alt">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker" data-i18n="links.kicker">Live links</div>
-        <h2 data-i18n="links.title">Production endpoints</h2>
+        <div class="kicker" data-i18n="live.kicker">Live Endpoints</div>
+        <h2 data-i18n="live.title">Production endpoints</h2>
       </div>
       <div class="grid grid-2">
         <a href="https://4-198-105-128.sslip.io" target="_blank" rel="noopener" class="card link-card">
-          <h3 data-i18n="link.app">🌐 Live App</h3>
-          <p data-i18n="link.app.desc">https://4-198-105-128.sslip.io</p>
+          <h3 data-i18n="live.app.title">🌐 Live App</h3>
+          <p data-i18n="live.app.desc">https://4-198-105-128.sslip.io</p>
           <span class="badge" data-i18n="badge.live">Live</span>
         </a>
         <a href="https://livekit-4-198-105-128.sslip.io" target="_blank" rel="noopener" class="card link-card">
-          <h3 data-i18n="link.livekit">🔴 LiveKit Signalling</h3>
-          <p data-i18n="link.livekit.desc">https://livekit-4-198-105-128.sslip.io</p>
+          <h3 data-i18n="live.livekit.title">🔴 LiveKit Signalling</h3>
+          <p data-i18n="live.livekit.desc">https://livekit-4-198-105-128.sslip.io</p>
           <span class="badge" data-i18n="badge.live">Live</span>
         </a>
         <a href="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_en.mp4?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=z51SWhv6PU3yKK%2FrkzVcA5T0AO0aRz0yQ6D8Knhl470%3D" target="_blank" rel="noopener" class="card link-card">
-          <h3 data-i18n="link.tour.en">🎬 Tour (EN)</h3>
-          <p data-i18n="link.tour.en.desc">4:20 narrated walkthrough</p>
+          <h3 data-i18n="live.tour.title">🎬 Tour (EN)</h3>
+          <p data-i18n="live.tour.desc">4:20 narrated walkthrough</p>
           <span class="badge" data-i18n="badge.blob">Blob SAS</span>
         </a>
         <a href="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_zh.mp4?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=iU8l66BX6ucPMidDLf0H6F1Fh3Xz3YpG1XHTX98gvpQ%3D" target="_blank" rel="noopener" class="card link-card">
-          <h3 data-i18n="link.tour.zh">🎬 Tour (中文)</h3>
-          <p data-i18n="link.tour.zh.desc">4:20 中文旁白漫游</p>
+          <h3 data-i18n="live.tourzh.title">🎬 Tour (中文)</h3>
+          <p data-i18n="live.tourzh.desc">4:20 中文旁白漫游</p>
           <span class="badge" data-i18n="badge.blob">Blob SAS</span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker" data-i18n="arch.kicker">Architecture at a glance</div>
-        <h2 data-i18n="arch.title">Single-VM Azure deployment</h2>
-        <p data-i18n="arch.desc">Load Balancer Standard → Caddy (TLS) → SPA + API :8080 / Voice Worker :8081 → LiveKit :7880/7881 + Redis → Postgres 16 RAG → Azure Blob (calls + docs). All on one Standard_D4als_v7 VM in australiasoutheast.</p>
-      </div>
-      <div class="arch-diagram" role="img" aria-label="Architecture diagram">
-        <pre>
-Internet callers / browsers
-        │
-[ Load Balancer Std · 4.198.105.128 ]
-TCP 80 / 443
-        │
-NSG (80,443 · 7881 · 50000-50100 · 22)
-        │
-[ VM: LIVEKIT-RECEPTIONALIST · 172.16.0.4 ]
-  Caddy → SPA
-  Caddy → /api → deskroute-api :8080 → Postgres 16
-  deskroute-voice :8081 → LiveKit :7880 → Redis
-  LiveKit → Egress
-        │
-[ Azure Blob: ragrecepshare7054 ]
-        </pre>
       </div>
     </div>
   </section>
 
   <footer>
-    <span data-i18n="footer">RAG Receptionist · Pacific Bridge Trading · Built on Azure · Links valid until 2036</span>
-    <br><small data-i18n="footer.source">Source: <a href="https://github.com/tngdev9" target="_blank" rel="noopener">tngdev9</a> · Demo data only — no production credentials</small>
+    <span data-i18n="footer">tngdev9 · Built on Azure · Links valid until 2036</span>
+    <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
   </footer>
 
 <script src="assets/js/main.js"></script>
