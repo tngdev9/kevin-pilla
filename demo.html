@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RAG Receptionist demo videos: extended tour, retrieval agent, trilingual call, and connector inventory.">
+<title data-i18n="demo.title">Demo Videos — RAG Receptionist</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="brand" aria-label="RAG Receptionist home"><span class="dot" aria-hidden="true"></span>RAG Receptionist</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/" data-i18n="nav.home">Home</a>
+    <a href="/demo.html" data-i18n="nav.demo" aria-current="page">Demo Videos</a>
+    <a href="/docs.html" data-i18n="nav.docs">Documentation</a>
+    <a href="https://4-198-105-128.sslip.io" target="_blank" rel="noopener" data-i18n="nav.live">Live App →</a>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌓</button>
+  <div class="lang-dropdown" id="langDropdown">
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+    <div class="dropdown-menu" role="menu">
+      <button role="menuitem" data-lang="en">English</button>
+      <button role="menuitem" data-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker" data-i18n="demo.kicker">Demo Recordings</div>
+    <h1 data-i18n="demo.title">Demo Videos</h1>
+    <p class="sub" data-i18n-html="demo.desc">Screen recordings of the live deployment at <code>https://4-198-105-128.sslip.io</code>. Each shows the retrieval agent answering with citations, then a real trilingual call with its transcript, share page, and connector inventory.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n="demo.short">Short Demos (55 s each)</h2>
+      <p style="max-width:700px;margin:0 auto 24px;color:var(--ink-2);" data-i18n="demo.short.desc">Two 55-second screen recordings of the live deployment: the retrieval agent answering with citations, then a real trilingual call with its transcript, share page, and connector inventory.</p>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-ratio">
+            <video poster="https://ragrecepshare7054.blob.core.windows.net/docs/demo/rag-receptionist-demo-en.jpg?se=2036-11-27&sp=r&spr=https&sv=2026-04-06&sr=b&sig=%2FFnF2P4ntMHb5rmiLr6qWjEF5mLW4i5bZk3h7I8SQZE%3D" preload="metadata" controls>
+              <source src="https://ragrecepshare7054.blob.core.windows.net/docs/demo/rag-receptionist-demo-en.mp4?se=2036-11-27&sp=r&spr=https&sv=2026-04-06&sr=b&sig=S07bJkBeycx54wHgCzUxlt9%2F3aIaNqNM34cejY9SMCk%3D" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.en.title">English Demo</h3>
+            <p data-i18n-html="video.en.desc">Full English UI. RAG question in English with citation chips, trilingual call transcript (EN → 普通话 → Filipino), share page publish, connectors, and the <code>中文</code> toggle.</p>
+            <div class="video-meta">
+              <span>54.7 s · 1440×900</span>
+              <span>3.3 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+        <article class="video-card">
+          <div class="video-ratio">
+            <video poster="https://ragrecepshare7054.blob.core.windows.net/docs/demo/rag-receptionist-demo-zh.jpg?se=2036-11-27&sp=r&spr=https&sv=2026-04-06&sr=b&sig=uf4a36MQ85TMddwkxr8CEsV1u1gvsEN61Xps6UuQ6%2B8%3D" preload="metadata" controls>
+              <source src="https://ragrecepshare7054.blob.core.windows.net/docs/demo/rag-receptionist-demo-zh.mp4?se=2036-11-27&sp=r&spr=https&sv=2026-04-06&sr=b&sig=wr1f9NxsoCKgTFni9W9l7c3e8uqlcp4AhboDS4rnm70%3D" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.zh.title">Mandarin Demo</h3>
+            <p data-i18n-html="video.zh.desc">Full Chinese UI, captions and title cards in Mandarin. RAG question asked in Chinese (<q>订单可以分批发货吗？仓库分别在哪里？</q>) with the answer coming back in Chinese from English source records. Ends by flipping the UI back to English.</p>
+            <div class="video-meta">
+              <span>54.7 s · 1440×900</span>
+              <span>3.2 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="beats">
+        <h3 data-i18n="beats.title">What each video shows</h3>
+        <div class="beat-row"><span class="beat-time">0:00</span><span class="beat-text">Title card — Pacific Bridge Trading, RAG Receptionist</span></div>
+        <div class="beat-row"><span class="beat-time">0:04</span><span class="beat-text">Home dashboard — calls, escalations, bookings, the corpus</span></div>
+        <div class="beat-row"><span class="beat-time">0:10</span><span class="beat-text">Chat agent types a question; the agent retrieves before it answers</span></div>
+        <div class="beat-row"><span class="beat-time">0:17</span><span class="beat-text">Grounded answer with citation chips (split policy, Manila/Cebu/Davao warehouses)</span></div>
+        <div class="beat-row"><span class="beat-time">0:24</span><span class="beat-text">The trilingual call — English → Mandarin → Filipino, each line in its spoken language</span></div>
+        <div class="beat-row"><span class="beat-time">0:36</span><span class="beat-text">Publishes the share archive — "the link is non-expiring"</span></div>
+        <div class="beat-row"><span class="beat-time">0:42</span><span class="beat-text">Connectors: 17 ERP + 5 document sources, each with its own page</span></div>
+        <div class="beat-row"><span class="beat-time">0:48</span><span class="beat-text">UI switches language; the transcript stays exactly as spoken</span></div>
+        <div class="beat-row"><span class="beat-time">0:51</span><span class="beat-text">End card — every answer comes from a stored record</span></div>
+      </div>
+
+      <div class="notice" data-i18n-html="notice.demo"><strong>Honest notes:</strong> There is no live phone call — SIP is disabled and the VM has no audio device, so the voice segment plays the call's own <code>.mp3</code> recording mixed in at the transcript moment. For a clean take, the demo account's chat history was cleared before recording, and the Share click published a real share page for that call. Both videos mux the call audio as AAC inside MP4, so they play in every browser including Safari/iPhone.</div>
+    </div>
+  </section>
+
+  <section class="section" id="tour">
+    <div class="wrap">
+      <h2 data-i18n="demo.tour">Extended Tour (4:20 each)</h2>
+      <p style="max-width:700px;margin:0 auto 24px;color:var(--ink-2);" data-i18n="demo.tour.desc">An extended walkthrough of the live deployment with TTS narration and captions in both languages. Covers the full app: calls, chat, connectors, email, calendar, metrics, sheet, MCP, escalations, and knowledge.</p>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-ratio">
+            <video poster="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_en_poster.jpg?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=JmeBbxquGhZoIIKAZJt6jPCCCulIaTeyqPN1gLxqrF0%3D" preload="metadata" controls>
+              <source src="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_en.mp4?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=z51SWhv6PU3yKK%2FrkzVcA5T0AO0aRz0yQ6D8Knhl470%3D" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.tour.en.title">Extended Tour — English</h3>
+            <p data-i18n-html="video.tour.en.desc">4:21 narrated walkthrough with English captions and TTS narration. Calls → Chat → Connectors → Email → Calendar → Metrics → Sheet → MCP → Escalations → Knowledge.</p>
+            <div class="video-meta">
+              <span>4:21 · 1440×900</span>
+              <span>13.1 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+        <article class="video-card">
+          <div class="video-ratio">
+            <video poster="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_zh_poster.jpg?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=aBJ7re8B8dKeph0X1%2Fda34PhOMEdmZMI4QGqCPNoDPs%3D" preload="metadata" controls>
+              <source src="https://ragrecepshare7054.blob.core.windows.net/docs/demo/tour2_zh.mp4?se=2036-11-30&sp=r&spr=https&sv=2026-04-06&sr=b&sig=iU8l66BX6ucPMidDLf0H6F1Fh3Xz3YpG1XHTX98gvpQ%3D" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.tour.zh.title">Extended Tour — 中文</h3>
+            <p data-i18n-html="video.tour.zh.desc">4:20 中文旁白漫游。通话 → 问答 → 连接器 → 邮件 → 日历 → 指标 → 表格 → MCP → 升级 → 知识库。</p>
+            <div class="video-meta">
+              <span>4:20 · 1440×900</span>
+              <span>12.5 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="beats">
+        <h3 data-i18n="tour.beats.title">Tour beats</h3>
+        <div class="beat-row"><span class="beat-time">0:00</span><span class="beat-text">Title card</span></div>
+        <div class="beat-row"><span class="beat-time">0:06</span><span class="beat-text">Home dashboard — calls, escalations, bookings, corpus</span></div>
+        <div class="beat-row"><span class="beat-time">0:19</span><span class="beat-text">Calls list</span></div>
+        <div class="beat-row"><span class="beat-time">0:28</span><span class="beat-text">Trilingual call (EN→ZH→TL) + audio</span></div>
+        <div class="beat-row"><span class="beat-time">0:48</span><span class="beat-text">Transcript keeps each line in its spoken language</span></div>
+        <div class="beat-row"><span class="beat-time">0:53</span><span class="beat-text">Share page publishes non-expiring link</span></div>
+        <div class="beat-row"><span class="beat-time">0:58</span><span class="beat-text">Chat: RAG retrieval first, then answer</span></div>
+        <div class="beat-row"><span class="beat-time">1:28</span><span class="beat-text">Citations on every claim</span></div>
+        <div class="beat-row"><span class="beat-time">1:39</span><span class="beat-text">Connectors: 17 ERP + 5 docs</span></div>
+        <div class="beat-row"><span class="beat-time">1:58</span><span class="beat-text">Source page: real OAuth/API key entry</span></div>
+        <div class="beat-row"><span class="beat-time">2:11</span><span class="beat-text">Email: Gmail + Outlook side-by-side</span></div>
+        <div class="beat-row"><span class="beat-time">2:31</span><span class="beat-text">Appointments with status</span></div>
+        <div class="beat-row"><span class="beat-time">2:41</span><span class="beat-text">Settings: real Google calendar + accounts</span></div>
+        <div class="beat-row"><span class="beat-time">2:59</span><span class="beat-text">Regional metrics + human approval</span></div>
+        <div class="beat-row"><span class="beat-time">3:10</span><span class="beat-text">Typed sheet with same approval queue</span></div>
+        <div class="beat-row"><span class="beat-time">3:20</span><span class="beat-text">MCP: 9 tools over stdio</span></div>
+        <div class="beat-row"><span class="beat-time">3:44</span><span class="beat-text">MCP client session (search, availability, book, email)</span></div>
+        <div class="beat-row"><span class="beat-time">3:59</span><span class="beat-text">Escalation queue</span></div>
+        <div class="beat-row"><span class="beat-time">4:09</span><span class="beat-text">Knowledge base</span></div>
+        <div class="beat-row"><span class="beat-time">4:19</span><span class="beat-text">End card: every answer from a stored record</span></div>
+      </div>
+
+      <div class="notice" data-i18n-html="notice.tour"><strong>Audio mix:</strong> Narration via TTS (EN: <code>en-US-AriaNeural</code>, ZH: <code>zh-CN-XiaoxiaoNeural</code>) synced to each beat; captions on-screen matching narration; call audio from the rebuilt 42 s trilingual call mixed in at the call page (agent TTS + real caller clips).</div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">RAG Receptionist · Pacific Bridge Trading · Built on Azure · Links valid until 2036</span>
+    <br><small data-i18n="footer.source">Source: <a href="https://github.com/tngdev9" target="_blank" rel="noopener">tngdev9</a> · Demo data only — no production credentials</small>
+  </footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
