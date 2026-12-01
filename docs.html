@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="tngdev9 documentation: architecture, deployment guides, and operations notes.">
-<title data-i18n="docs.title">Documentation — tngdev9</title>
+<meta name="description" content="Kevin Uy Pilla — RAG Receptionist architecture and operations documentation.">
+<title data-i18n="docs.title">Documentation — Kevin Uy Pilla</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="topbar">
-  <a href="/" class="brand" aria-label="tngdev9 home"><span class="dot" aria-hidden="true"></span>tngdev9</a>
+  <a href="/" class="brand" aria-label="Kevin Uy Pilla home"><span class="dot" aria-hidden="true"></span>Kevin Uy Pilla (杨松林)</a>
   <nav class="nav" aria-label="Main navigation">
     <a href="/" data-i18n="nav.home">Home</a>
     <a href="/demo.html" data-i18n="nav.projects">Projects</a>
@@ -30,7 +30,7 @@
   <section class="hero">
     <div class="kicker" data-i18n="docs.kicker">Documentation</div>
     <h1 data-i18n="docs.title">Architecture & Operations</h1>
-    <p class="sub" data-i18n="docs.sub">As-built architecture documentation for deployed projects, including infrastructure, data flows, security posture, and operations.</p>
+    <p class="sub" data-i18n="docs.sub">As-built Azure architecture for the RAG Receptionist: edge, single-VM runtime, Postgres RAG, blob sharing, identity and operations.</p>
   </section>
 
   <section class="section">
@@ -38,7 +38,7 @@
       <div class="section-head">
         <div class="kicker" data-i18n="docs.pdf.kicker">Download</div>
         <h2 data-i18n="docs.pdf.title">Architecture PDF</h2>
-        <p data-i18n="docs.pdf.desc">Complete as-built architecture document as a printable PDF.</p>
+        <p data-i18n="docs.pdf.desc">The complete as-built architecture document as a printable PDF.</p>
         <a href="demo/architecture.pdf" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Architecture PDF</a>
       </div>
     </div>
@@ -46,7 +46,7 @@
 
   <section class="section">
     <div class="wrap">
-      <h2 data-i18n="arch.title">Single-VM Azure Architecture</h2>
+      <h2 data-i18n="arch.title">Single-VM Azure Deployment</h2>
       <div class="arch-diagram" role="img" aria-label="Architecture diagram">
         <pre>
 Internet callers / browsers
@@ -58,8 +58,8 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
         │
 [ VM: LIVEKIT-RECEPTIONALIST · 172.16.0.4 ]
   Caddy → SPA
-  Caddy → /api → API :8080 → Postgres 16
-  Voice Worker :8081 → LiveKit :7880 → Redis
+  Caddy → /api → deskroute-api :8080 → Postgres 16
+  deskroute-voice :8081 → LiveKit :7880 → Redis
   LiveKit → Egress
         │
 [ Azure Blob: ragrecepshare7054 ]
@@ -75,7 +75,7 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
         <article class="card">
           <h3 data-i18n="comp.compute">Compute</h3>
           <ul>
-            <li>VM: LIVEKIT-RECEPTIONALIST, Debian 12, Standard_D4als_v7</li>
+            <li>VM: LIVEKIT-RECEPTIONALIST, Debian 12, Standard_D4als_v7 (4 vCPU / 8 GB)</li>
             <li>Private IP: 172.16.0.4 (static)</li>
             <li>Public IP: 20.211.242.214 (SSH only)</li>
             <li>VNet: vnet-australiasoutheast-1</li>
@@ -86,61 +86,64 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
           <ul>
             <li>Load Balancer Standard: deskroute-lb, IP 4.198.105.128</li>
             <li>Rules: TCP 80/443, probes 15s interval</li>
-            <li>NSG: ports 80,443, 7881, 50000-50100, 22</li>
+            <li>NSG: ports 80,443, 7881, 50000-50100, 22 (IP-allowlisted)</li>
             <li>TLS: Caddy 2.6, Let's Encrypt via HTTP-01, sslip.io</li>
           </ul>
         </article>
         <article class="card">
-          <h3 data-i18n="comp.runtime">VM Runtime</h3>
+          <h3 data-i18n="comp.runtime">VM Runtime (systemd + Docker)</h3>
           <ul>
-            <li>API: Node + pnpm, port 8080</li>
-            <li>Voice Worker: LiveKit Agents, port 8081</li>
-            <li>Caddy: TLS + reverse proxy, ports 80/443</li>
-            <li>Postgres 16: port 5432</li>
-            <li>LiveKit Server v1.13.11</li>
-            <li>Redis 7: port 6379</li>
-            <li>LiveKit Egress recorder</li>
+            <li><code>deskroute-api</code>: Node + pnpm, port 8080</li>
+            <li><code>deskroute-voice</code>: LiveKit Agents worker, port 8081</li>
+            <li><code>caddy</code>: TLS + reverse proxy, ports 80/443</li>
+            <li><code>deskroute-db</code>: Postgres 16, port 5432</li>
+            <li><code>livekit</code>: LiveKit Server v1.13.11</li>
+            <li><code>lk-redis</code>: Redis 7, port 6379</li>
+            <li><code>lk-egress</code>: LiveKit Egress recorder</li>
           </ul>
         </article>
         <article class="card">
           <h3 data-i18n="comp.data">Data Layer</h3>
           <ul>
             <li>PostgreSQL 16, 12 migrations (Drizzle)</li>
-            <li>RAG: tsvector + GIN index, rag_search()</li>
+            <li>Tables: users, calls, knowledge_items, appointments, region_metrics, ERP replicas</li>
+            <li>RAG: <code>tsvector</code> + GIN index, <code>rag_search()</code> with ILIKE + ts_rank_cd</li>
             <li>ERP connectors: mock adapters over replica tables</li>
           </ul>
         </article>
         <article class="card">
-          <h3 data-i18n="comp.storage">Storage & Sharing</h3>
+          <h3 data-i18n="comp.storage">Storage & Call Sharing</h3>
           <ul>
-            <li>Account: ragrecepshare7054 (Standard_LRS, private)</li>
-            <li>Container: calls (recordings + share pages)</li>
-            <li>Recording: recordings/{callId}.mp3</li>
-            <li>SAS links: SHARE_LINK_DAYS=0 (~100 year expiry)</li>
+            <li>Account: <code>ragrecepshare7054</code> (Standard_LRS, StorageV2, private)</li>
+            <li>Container: <code>calls</code> (recordings + share pages)</li>
+            <li>Share artifact: self-contained HTML at <code>calls/{callId}.html</code></li>
+            <li>Recording: <code>recordings/{callId}.mp3</code> (Egress → Blob)</li>
+            <li>SAS links: <code>SHARE_LINK_DAYS=0</code> → ~100 year expiry</li>
           </ul>
         </article>
         <article class="card">
           <h3 data-i18n="comp.model">Model Layer</h3>
           <ul>
-            <li>LLM: OpenRouter deepseek/deepseek-v4.1-flash</li>
-            <li>STT: AssemblyAI universal-3-5-pro</li>
-            <li>TTS: Cartesia sonic-3.5</li>
+            <li>Voice agent LLM: OpenRouter, <code>deepseek/deepseek-v4.1-flash</code></li>
+            <li>STT: AssemblyAI <code>universal-3-5-pro</code></li>
+            <li>TTS: Cartesia <code>sonic-3.5</code></li>
+            <li>Summaries/chapters: same model, called at publish time</li>
           </ul>
         </article>
         <article class="card">
           <h3 data-i18n="comp.identity">Identity & OAuth</h3>
           <ul>
-            <li>Microsoft Entra: RAG Receptionist app</li>
-            <li>Google: OAuth client Kevin_Reception</li>
-            <li>One user ↔ many providers (user_connections)</li>
+            <li>Microsoft Entra: app <strong>RAG Receptionist</strong>, audience <code>AzureADandPersonalMicrosoftAccount</code></li>
+            <li>Google: OAuth client, consent screen <strong>Kevin_Reception</strong>, Testing mode</li>
+            <li>Account model: one user ↔ many providers (<code>user_connections</code>)</li>
           </ul>
         </article>
         <article class="card">
           <h3 data-i18n="comp.telephony">Telephony</h3>
           <ul>
-            <li>LiveKit without SIP block — no trunk</li>
-            <li>Demo number +63 2 8555 0142 (placeholder)</li>
-            <li>Trilingual disclosure (EN / 中文 / Filipino)</li>
+            <li>LiveKit self-hosted <strong>without SIP block</strong> — no trunk, no routable number</li>
+            <li>Demo number <code>+63 2 8555 0142</code> is a placeholder</li>
+            <li>Trilingual disclosure (EN / 中文 / Filipino) on every call</li>
           </ul>
         </article>
       </div>
@@ -152,19 +155,24 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
       <h2>Data Flows</h2>
       <h3 data-i18n="flow.call">Inbound Call</h3>
       <ol>
-        <li>Caller reaches LiveKit room (browser test; SIP once trunked).</li>
-        <li>Voice worker joins as agentName: receptionist, plays disclosure.</li>
-        <li>Speech → text → LLM turn with searchCompanyData tool.</li>
-        <li>Side effects via API; data mutations enter pending_changes.</li>
-        <li>Egress joins audio-only, writes recordings/{callId}.mp3 to Blob.</li>
-        <li>Recording key stored on calls row on hang-up.</li>
+        <li>Caller reaches the LiveKit room (browser test today; SIP once a trunk exists).</li>
+        <li><code>deskroute-voice</code> worker joins as <code>agentName: receptionist</code>, plays disclosure and language question.</li>
+        <li>Speech → text → LLM turn, with <code>searchCompanyData</code> available for company knowledge.</li>
+        <li>Side effects go through the API; data mutations enter <code>pending_changes</code> for human confirmation.</li>
+        <li>Egress joins audio-only and writes <code>recordings/{callId}.mp3</code> to Blob.</li>
+        <li>On hang-up the recording key is stored on the <code>calls</code> row.</li>
       </ol>
       <h3 data-i18n="flow.share">Share Page Publish</h3>
       <ol>
-        <li>API runs chapters + per-line translation.</li>
-        <li>Renders self-contained HTML at calls/{callId}.html.</li>
-        <li>Returns SAS URL (page + audio, same horizon).</li>
+        <li>API runs chapters + per-line translation through the chapter model.</li>
+        <li>Renders one self-contained HTML file and uploads it as <code>calls/{callId}.html</code>.</li>
+        <li>Returns a SAS URL (page + audio, same long horizon).</li>
       </ol>
+      <h3 data-i18n="flow.lifecycle">Scheduled Work / Instance Lifecycle</h3>
+      <ul>
+        <li>VM is intended to be <strong>off unless worked on</strong>; manual <code>az vm start|deallocate</code>.</li>
+        <li>Terraform available for resizing/disks.</li>
+      </ul>
     </div>
   </section>
 
@@ -174,16 +182,16 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
       <h3 data-i18n="sec.implemented">Implemented</h3>
       <ul>
         <li>SSH: key-only, IP-allowlisted, password auth disabled</li>
-        <li>Sessions: HMAC-SHA256 signed HttpOnly cookie dr_session</li>
-        <li>OAuth tokens: AES-256-GCM at rest</li>
-        <li>Blob: anonymous access disabled, SAS-only</li>
-        <li>Git push disabled (remote set to DISABLED_NO_PUSH)</li>
+        <li>Sessions: HMAC-SHA256 signed HttpOnly cookie <code>dr_session</code>, 30 days</li>
+        <li>Provider OAuth tokens: AES-256-GCM at rest</li>
+        <li>Blob: anonymous access disabled, SAS-only access</li>
+        <li>Origin push disabled (git remote push URL set to <code>DISABLED_NO_PUSH</code>)</li>
       </ul>
       <h3 data-i18n="sec.risks">Open Risks / Known Gaps</h3>
       <table>
-        <thead><tr><th data-i18n="sec.risk">Risk</th><th data-i18n="sec.impact">Impact</th><th data-i18n="sec.mitigation">Mitigation</th></tr></thead>
+        <thead><tr><th data-i18n="sec.risk">Risk</th><th data-i18n="sec.impact">Impact</th><th data-i18n="sec.mitigation">Mitigation Path</th></tr></thead>
         <tbody>
-          <tr><td>Indefinite share links</td><td>Cannot be revoked by time</td><td>Delete blob or rotate key</td></tr>
+          <tr><td>Indefinite share links</td><td>Cannot be revoked by time</td><td>Delete blob or rotate storage key</td></tr>
           <tr><td>Origin has public IP</td><td>LB cannot be only ingress</td><td>Remove public IP, use Bastion/NAT</td></tr>
           <tr><td>Single VM, no redundancy</td><td>Host loss = full outage</td><td>Move to Container Apps / AKS</td></tr>
           <tr><td>Blob-only recording durability</td><td>Recording loss if blob deleted</td><td>Enable soft delete + versioning</td></tr>
@@ -204,10 +212,10 @@ NSG (80,443 · 7881 · 50000-50100 · 22)
           <tr><td>Load Balancer Standard</td><td>$0.025/hr ≈ $18/mo</td></tr>
           <tr><td>App Gateway Standard_v2</td><td>$0.28/hr ≈ $204/mo (not used)</td></tr>
           <tr><td>Bastion Basic</td><td>$0.19/hr ≈ $139/mo (not used)</td></tr>
-          <tr><td>VM D4als_v7 + Blob</td><td>Metered; trial with spendingLimit: On</td></tr>
+          <tr><td>VM <code>D4als_v7</code> + Blob</td><td>Metered; trial subscription with <code>spendingLimit: On</code></td></tr>
         </tbody>
       </table>
-      <p data-i18n="cost.note">Design stays on L4 load balancer + Caddy: WAF-capable App Gateway or Front Door would multiply the bill without changing demo capability.</p>
+      <p data-i18n="cost.note">Design stays on L4 load balancer + Caddy: a WAF-capable App Gateway or Front Door would multiply the monthly bill without changing the demo's capability.</p>
     </div>
   </section>
 
@@ -226,9 +234,9 @@ sudo systemctl restart caddy
       </pre>
       <h3 data-i18n="deploy.verify">Verification:</h3>
       <ul>
-        <li>Mint session cookie with AUTH_SECRET and call admin endpoints</li>
-        <li>Health: systemctl status deskroute-api deskroute-voice caddy</li>
-        <li>docker ps for livekit, lk-redis, lk-egress, deskroute-db</li>
+        <li>Mint a session cookie with <code>AUTH_SECRET</code> and call admin endpoints</li>
+        <li>Health: <code>systemctl status deskroute-api deskroute-voice caddy</code>; <code>docker ps</code></li>
+        <li>Voice worker re-registration required after config changes</li>
       </ul>
       <h3 data-i18n="deploy.lifecycle">Start / Stop:</h3>
       <pre>
@@ -242,11 +250,11 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST
     <div class="wrap">
       <h2 data-i18n="notbuilt.title">Not Built Yet</h2>
       <ul>
-        <li>SIP trunk / real phone number — recorder armed but no audio until call</li>
-        <li>Excel-style editor and Power BI export surfaces</li>
-        <li>Full i18n — translation is chrome-level, not exhaustive</li>
-        <li>Azure-hosted models in live path — Foundry deployments exist but unused</li>
-        <li>Multi-region / HA — single host by design for demo</li>
+        <li><strong>SIP trunk / real phone number</strong> — recorder armed but produces no file until a call carries audio</li>
+        <li><strong>Excel-style editor and Power BI</strong> export surfaces</li>
+        <li><strong>Full i18n</strong> — translation is chrome-level, not exhaustive</li>
+        <li><strong>Azure-hosted models in live path</strong> — Foundry deployments exist but unused</li>
+        <li><strong>Multi-region / HA</strong> — single host by design for the demo</li>
       </ul>
     </div>
   </section>
@@ -273,8 +281,8 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST
         <tbody>
           <tr><td>Edge</td><td>Azure Load Balancer Standard</td><td>Azure</td></tr>
           <tr><td>TLS / proxy</td><td>Caddy 2.6</td><td>VM (systemd)</td></tr>
-          <tr><td>App API</td><td>Node + pnpm (apps/api)</td><td>VM (systemd)</td></tr>
-          <tr><td>Voice agent</td><td>LiveKit Agents (apps/voice)</td><td>VM (systemd)</td></tr>
+          <tr><td>App API</td><td>Node + pnpm (<code>apps/api</code>)</td><td>VM (systemd)</td></tr>
+          <tr><td>Voice agent</td><td>LiveKit Agents (<code>apps/voice</code>)</td><td>VM (systemd)</td></tr>
           <tr><td>Media / SFU</td><td>LiveKit Server v1.13.11</td><td>Docker</td></tr>
           <tr><td>Job coordination</td><td>Redis 7</td><td>Docker</td></tr>
           <tr><td>Recording</td><td>LiveKit Egress</td><td>Docker (host net)</td></tr>
@@ -301,7 +309,7 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST
   </section>
 
   <footer>
-    <span data-i18n="footer">tngdev9 · Built on Azure · Links valid until 2036</span>
+    <span data-i18n="footer">Kevin Uy Pilla (杨松林) · Built on Azure · Links valid until 2036</span>
     <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
   </footer>
 
