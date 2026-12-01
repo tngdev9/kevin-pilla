@@ -7,7 +7,8 @@
       'nav.home': 'Home',
       'nav.demo': 'Demo Videos',
       'nav.docs': 'Documentation',
-      'hero.kicker': 'Kevin Uy Pilla (杨松林) · AI & Cloud Engineer',
+      'nav.github': 'GitHub →',
+      'hero.kicker': 'Kevin Uy Pilla · Portfolio',
       'hero.title': 'AI Voice Receptionist & Cloud Systems Engineer',
       'hero.sub': 'Self-hosted LiveKit voice agents, PostgreSQL RAG, and Azure cloud infrastructure. Bilingual in English and Mandarin. Based in Manila / Taipei.',
       'hero.projects': 'View Projects',
@@ -104,15 +105,18 @@
       '404.desc': 'The page you\'re looking for doesn\'t exist. Redirecting to the home page&hellip;',
       '404.gohome': 'Go to Home',
       '404.gohomedesc': 'Click below to return to the tngdev9 portfolio home page.',
-      '404.btn.home': 'Home Page'
+      '404.btn.home': 'Home Page',
+      'brand.name': 'Kevin Uy Pilla',
+      'footer.name': 'Kevin Uy Pilla'
     },
     zh: {
       'nav.home': '首页',
       'nav.demo': '演示视频',
       'nav.docs': '文档',
+      'nav.github': 'GitHub →',
       'hero.kicker': 'Kevin Uy Pilla (杨松林) · AI 与云工程师',
       'hero.title': 'AI 语音前台 & 云端工程师',
-      'hero.sub': '自托管 LiveKit 语音应答、Postgres RAG 与 Azure 云基础设施。中英双语。位于马尼拉 / 台北。',
+      'hero.sub': '自托管 LiveKit 语音应答、Postgres RAG，和 Azure 云基础设施。中英双语。位于马尼拉 / 台北。',
       'hero.projects': '查看项目',
       'projects.kicker': '所有项目',
       'projects.title': '项目列表',
@@ -140,7 +144,7 @@
       'rag.beat0': '标题卡 — Pacific Bridge Trading, RAG Receptionist',
       'rag.beat1': '主控制面板 — 通话、升级、预约、语料库',
       'rag.beat2': '聊天智能体输入问题；在回答前先检索',
-      'rag.beat3': '有引用芯片的基础答案（拆货政策、宿务/宿务/宿务仓库）',
+      'rag.beat3': '有引用芯片的基础答案（拆货政策，宿务/宿务/宿务仓库）',
       'rag.beat4': '三语通话 — 英语 → 普通话 → 菲律宾语',
       'rag.beat5': '发布非过期分享归档',
       'rag.beat6': '连接器：17 个 ERP + 5 个文档来源',
@@ -207,7 +211,9 @@
       '404.desc': '您查找的页面不存在。正在重定向到主页&hellip;',
       '404.gohome': '返回主页',
       '404.gohomedesc': '点击下方按钮返回 tngdev9 作品集主页。',
-      '404.btn.home': '主页'
+      '404.btn.home': '主页',
+      'brand.name': 'Kevin Uy Pilla (杨松林)',
+      'footer.name': 'Kevin Uy Pilla (杨松林)'
     }
   };
 
