@@ -39,7 +39,9 @@
         <div class="kicker" data-i18n="docs.pdf.kicker">Download</div>
         <h2 data-i18n="docs.pdf.title">Architecture PDF</h2>
         <p data-i18n="docs.pdf.desc">The complete as-built architecture document as a printable PDF.</p>
-        <a href="demo/architecture.pdf" class="btn btn-primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Architecture PDF</a>
+        <div class="pdf-viewer-container">
+          <iframe src="demo/architecture.pdf" style="width:100%;height:600px;border:1px solid var(--line);border-radius:10px;"></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -48,22 +50,46 @@
     <div class="wrap">
       <h2 data-i18n="arch.title">Single-VM Azure Deployment</h2>
       <div class="arch-diagram" role="img" aria-label="Architecture diagram">
-        <pre>
-Internet callers / browsers
-        │
-[ Load Balancer Std · 4.198.105.128 ]
-TCP 80 / 443
-        │
-NSG (80,443 · 7881 · 50000-50100 · 22)
-        │
-[ VM: LIVEKIT-RECEPTIONALIST · 172.16.0.4 ]
-  Caddy → SPA
-  Caddy → /api → deskroute-api :8080 → Postgres 16
-  deskroute-voice :8081 → LiveKit :7880 → Redis
-  LiveKit → Egress
-        │
-[ Azure Blob: ragrecepshare7054 ]
-        </pre>
+        <div class="mermaid-diagram">
+          graph TD
+            Caller["Internet Callers / Browsers"]
+            LB["Load Balancer Standard<br/>4.198.105.128<br/>TCP 80 / 443"]
+            NSG["NSG<br/>80,443 · 7881 · 50000-50100 · 22"]
+            VM["VM: LIVEKIT-RECEPTIONALIST<br/>172.16.0.4"]
+            Caddy["Caddy<br/>TLS + Reverse Proxy"]
+            API["deskroute-api<br/>Port 8080"]
+            Voice["deskroute-voice<br/>Port 8081"]
+            LiveKit["LiveKit Server<br/>Port 7880/7881"]
+            Redis["Redis 7"]
+            Egress["LiveKit Egress"]
+            Postgres["PostgreSQL 16"]
+            Blob["Azure Blob<br/>ragrecepshare7054"]
+            
+            Caller --> LB
+            LB --> NSG
+            NSG --> VM
+            VM --> Caddy
+            Caddy --> API
+            Caddy --> Voice
+            Voice --> LiveKit
+            LiveKit --> Redis
+            LiveKit --> Egress
+            API --> Postgres
+            Voice --> Postgres
+            Egress --> Blob
+            API --> Blob
+            
+            classDef external fill:#f9f,stroke:#333,stroke-width:2px
+            classDef vm fill:#bbf,stroke:#333,stroke-width:2px
+            classDef service fill:#bfb,stroke:#333,stroke-width:2px
+            classDef storage:#f96
+            
+            class Caller external
+            class Blob external
+            class VM,LB,NSG vm
+            class Caddy,API,Voice,LiveKit,Redis,Egress service
+            class Postgres,Blob storage
+        </div>
       </div>
     </div>
   </section>
@@ -314,5 +340,13 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST
   </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/mermaid.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.Mermaid) {
+      window.Mermaid.initialize();
+    }
+  });
+</script>
 </body>
 </html>
