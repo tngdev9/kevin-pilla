@@ -8,6 +8,7 @@
       'nav.demo': 'Demo Videos',
       'nav.docs': 'Documentation',
       'nav.github': 'GitHub →',
+      'site.title': 'Kevin Uy Pilla — AI Voice Receptionist & Cloud Systems Engineer',
       'hero.kicker': 'Kevin Uy Pilla · Portfolio',
       'hero.title': 'AI Voice Receptionist & Cloud Systems Engineer',
       'hero.sub': 'Self-hosted LiveKit voice agents, PostgreSQL RAG, and Azure cloud infrastructure. Bilingual in English and Mandarin. Based in Manila / Taipei.',
@@ -106,6 +107,40 @@
       '404.gohome': 'Go to Home',
       '404.gohomedesc': 'Click below to return to the tngdev9 portfolio home page.',
       '404.btn.home': 'Home Page',
+      'docs.hero.title': 'Architecture & Operations',
+      'docs.hero.sub': 'As-built reference for the RAG Receptionist: the edge, the single-VM runtime, the Postgres retrieval layer, blob-backed call sharing, identity, security posture and operations.',
+      'docs.chip.asbuilt': 'As-built · verified live',
+      'docs.chip.updated': 'Updated 19 Nov 2026',
+      'docs.action.pdf': 'Download original PDF',
+      'docs.action.print': 'Print this page',
+      'docs.action.live': 'Open the live app',
+      'docs.toc': 'On this page',
+      'docs.s1.nav': 'What this system is',
+      'docs.s2.nav': 'Architecture at a glance',
+      'docs.s3.nav': 'Component inventory',
+      'docs.s4.nav': 'Data flows',
+      'docs.s5.nav': 'Security posture',
+      'docs.s6.nav': 'Cost snapshot',
+      'docs.s7.nav': 'Deployment & operations',
+      'docs.s8.nav': 'Not built yet',
+      'docs.apa.nav': 'Appendix A — named resources',
+      'docs.apb.nav': 'Appendix B — service map',
+      'docs.s1.title': 'What this system is',
+      'docs.s1.lead': 'An AI voice receptionist that answers calls, talks to callers in English, Mandarin and Tagalog, retrieves answers from a company knowledge base (RAG), books appointments, escalates to humans, and publishes a shareable, playable transcript of every call.',
+      'docs.s1.p2': 'The deployment is deliberately single-host: one Azure VM running the API, the voice worker, LiveKit (self-hosted), Postgres and Caddy, with Azure Blob used for anything that must outlive the VM.',
+      'docs.s1.note.t': 'Secrets are not in this document.',
+      'docs.s1.note.b': 'SSH keys, AUTH_SECRET, OAuth client secrets, the LiveKit API secret and storage keys live in apps/api/.env, apps/voice/.env and ~/livekit/creds.env on the VM.',
+      'docs.s2.title': 'Architecture at a glance',
+      'docs.s2.lead': 'Drag to pan, scroll or pinch to zoom, and click any component to read what it does and how it is configured. Edges highlight as you inspect a node.',
+      'docs.s2.note.t': 'Why one host?',
+      'docs.s2.note.b': 'The demo optimises for a reproducible build and a small bill, not for redundancy. Every trade-off that follows — no HA, no CI/CD, a public origin IP — is a direct consequence of that choice and is listed under known gaps.',
+      'docs.s3.title': 'Component inventory',
+      'docs.s3.lead': 'Every moving part of the deployment, with the values actually in use. Filter by name to narrow the list.',
+      'docs.s4.title': 'Data flows',
+      'docs.s4.lead': 'Three paths matter: what happens on an inbound call, how a share page is published, and how the instance itself is run.',
+      'docs.filter': 'Filter components — try “postgres”, “TLS”, “identity”…',
+      'docs.filter.empty': 'No component matches that filter.',
+      'comp.tls': 'TLS & hostnames',
       'brand.name': 'Kevin Uy Pilla',
       'footer.name': 'Kevin Uy Pilla'
     },
@@ -114,6 +149,7 @@
       'nav.demo': '演示视频',
       'nav.docs': '文档',
       'nav.github': 'GitHub →',
+      'site.title': 'Kevin Uy Pilla (杨松林) — AI 语音前台与云端工程师',
       'hero.kicker': 'Kevin Uy Pilla (杨松林) · AI 与云工程师',
       'hero.title': 'AI 语音前台 & 云端工程师',
       'hero.sub': '自托管 LiveKit 语音应答、Postgres RAG，和 Azure 云基础设施。中英双语。位于马尼拉 / 台北。',
@@ -212,6 +248,40 @@
       '404.gohome': '返回主页',
       '404.gohomedesc': '点击下方按钮返回 tngdev9 作品集主页。',
       '404.btn.home': '主页',
+      'docs.hero.title': '架构与运维',
+      'docs.hero.sub': 'RAG 智能前台的实测参考：边缘层、单虚拟机运行时、Postgres 检索层、基于 Blob 的通话分享、身份、安全态势与运维。',
+      'docs.chip.asbuilt': '实测 · 在线验证',
+      'docs.chip.updated': '更新于 2026 年 11 月 19 日',
+      'docs.action.pdf': '下载原始 PDF',
+      'docs.action.print': '打印本页',
+      'docs.action.live': '打开在线应用',
+      'docs.toc': '本页目录',
+      'docs.s1.nav': '系统概述',
+      'docs.s2.nav': '架构总览',
+      'docs.s3.nav': '组件清单',
+      'docs.s4.nav': '数据流',
+      'docs.s5.nav': '安全态势',
+      'docs.s6.nav': '成本快照',
+      'docs.s7.nav': '部署与运维',
+      'docs.s8.nav': '尚未构建',
+      'docs.apa.nav': '附录 A — 资源命名',
+      'docs.apb.nav': '附录 B — 服务映射',
+      'docs.s1.title': '系统概述',
+      'docs.s1.lead': '一套 AI 语音前台：接听来电，用英语、普通话和菲律宾语与来电者交谈，从企业知识库中检索答案（RAG），预约会面，转接人工，并为每通电话发布可分享、可播放的转写记录。',
+      'docs.s1.p2': '部署刻意采用单主机：一台 Azure 虚拟机运行 API、语音 worker、自托管 LiveKit、Postgres 和 Caddy；需要比虚拟机更长寿的内容一律放进 Azure Blob。',
+      'docs.s1.note.t': '本文档不含任何密钥。',
+      'docs.s1.note.b': 'SSH 密钥、AUTH_SECRET、OAuth 客户端密钥、LiveKit API 密钥和存储密钥保存在虚拟机的 apps/api/.env、apps/voice/.env 和 ~/livekit/creds.env 中。',
+      'docs.s2.title': '架构总览',
+      'docs.s2.lead': '拖动平移，滚轮或双指缩放，点击任意组件查看它的作用与配置。查看某个节点时，与之相连的连线会高亮。',
+      'docs.s2.note.t': '为什么只用一台主机？',
+      'docs.s2.note.b': '本演示优先考虑可复现的构建和低廉的账单，而不是冗余。由此产生的每一项取舍——没有高可用、没有 CI/CD、源站暴露公网 IP——都直接来自这个选择，并已列入已知缺口。',
+      'docs.s3.title': '组件清单',
+      'docs.s3.lead': '部署中每一个可动部件，以及实际使用的配置值。按名称筛选即可缩小范围。',
+      'docs.s4.title': '数据流',
+      'docs.s4.lead': '三条关键路径：来电时发生什么、分享页如何发布、实例本身如何运行。',
+      'docs.filter': '筛选组件 — 试试 “postgres”、“TLS”、“身份”…',
+      'docs.filter.empty': '没有匹配该筛选条件的组件。',
+      'comp.tls': 'TLS 与主机名',
       'brand.name': 'Kevin Uy Pilla (杨松林)',
       'footer.name': 'Kevin Uy Pilla (杨松林)'
     }
@@ -222,76 +292,106 @@
   const langDropdown = document.getElementById('langDropdown');
   const htmlEl = document.documentElement;
 
-  const savedTheme = localStorage.getItem('theme');
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+  }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  const savedTheme = read('theme');
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const isDark = savedTheme ? savedTheme === 'dark' : systemDark;
   htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  store('theme', isDark ? 'dark' : 'light');
 
-  themeToggle.addEventListener('click', () => {
-    const dark = htmlEl.getAttribute('data-theme') === 'dark';
-    htmlEl.setAttribute('data-theme', dark ? 'light' : 'dark');
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const dark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', dark ? 'light' : 'dark');
+      store('theme', dark ? 'light' : 'dark');
+    });
+  }
 
-  const savedLang = localStorage.getItem('lang');
+  const savedLang = read('lang');
   const navLang = navigator.language || navigator.userLanguage || 'en';
   const initialLang = savedLang || (navLang.startsWith('zh') ? 'zh' : 'en');
   let currentLang = initialLang;
   htmlEl.setAttribute('lang', currentLang);
   langToggle.textContent = currentLang === 'en' ? 'EN' : '中文';
 
+  const langMenu = langDropdown ? langDropdown.querySelector('.dropdown-menu') : null;
+
+  function closeLangMenu() {
+    if (langMenu) langMenu.classList.remove('open');
+    if (langDropdown) langDropdown.classList.remove('open');
+    if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
+  }
+
   function applyLang(lang) {
     currentLang = lang;
     htmlEl.setAttribute('lang', lang);
-    langToggle.textContent = lang === 'en' ? 'EN' : '中文';
-    localStorage.setItem('lang', lang);
+    if (langToggle) langToggle.textContent = lang === 'en' ? 'EN' : '中文';
+    try { localStorage.setItem('lang', lang); } catch (e) { /* storage blocked */ }
+
+    const dict = I18N[lang] || I18N.en;
+
+    closeLangMenu();
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      const dict = I18N[lang];
-      if (dict && dict[key]) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-          el.placeholder = dict[key];
-        } else if (el.hasAttribute('data-i18n-html')) {
-          el.innerHTML = dict[key];
-        } else {
-          el.textContent = dict[key];
-        }
+      if (!dict[key]) return;
+      if (el.hasAttribute('data-i18n-html')) {
+        el.innerHTML = dict[key];
+      } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = dict[key];
+      } else {
+        el.textContent = dict[key];
       }
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.placeholder = dict[key];
     });
 
     document.querySelectorAll('.video-card').forEach(card => {
-      const cardLang = card.getAttribute('data-lang');
-      if (cardLang === lang) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
+      card.style.display = card.getAttribute('data-lang') === lang ? '' : 'none';
     });
 
-    langToggle.setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
+    if (langToggle) {
+      langToggle.setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
+    }
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang, dict: dict } }));
   }
 
   applyLang(currentLang);
 
-  langToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const dropdown = document.getElementById('langDropdown');
-    dropdown.classList.toggle('open');
-  });
-
-  document.querySelectorAll('#langDropdown [data-lang]').forEach(item => {
-    item.addEventListener('click', (e) => {
+  if (langToggle && langMenu) {
+    langToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      const lang = e.currentTarget.getAttribute('data-lang');
-      applyLang(lang);
-      document.getElementById('langDropdown').classList.remove('open');
+      const open = !langMenu.classList.contains('open');
+      langMenu.classList.toggle('open', open);
+      langDropdown.classList.toggle('open', open);
+      langToggle.setAttribute('aria-expanded', String(open));
     });
-  });
 
-  document.addEventListener('click', () => {
-    document.getElementById('langDropdown').classList.remove('open');
+    langMenu.querySelectorAll('[data-lang]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyLang(e.currentTarget.getAttribute('data-lang'));
+      });
+    });
+  }
+
+  document.addEventListener('click', closeLangMenu);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLangMenu();
   });
 
   function updateCopyButtons() {

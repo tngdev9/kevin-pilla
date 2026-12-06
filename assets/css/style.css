@@ -39,7 +39,7 @@ img { max-width:100%; height:auto; display:block; }
 .lang-toggle { margin-left:8px; font-weight:600; }
 .lang-dropdown { position:relative; display:inline-block; }
 .dropdown-menu { position:absolute; right:0; top:100%; margin-top:6px; min-width:100px; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); display:none; z-index:50; padding:6px 0; }
-.dropdown-menu.open { display:block; }
+.dropdown-menu.open, .lang-dropdown.open .dropdown-menu { display:block; }
 .dropdown-menu button { width:100%; text-align:left; background:none; border:none; padding:8px 14px; font-size:13px; color:var(--ink-2); cursor:pointer; transition:.15s; }
 .dropdown-menu button:hover { background:var(--accent-soft); color:var(--accent); }
 .dropdown-menu button:focus { outline:none; background:var(--accent-soft); color:var(--accent); }
