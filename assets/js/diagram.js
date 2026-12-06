@@ -607,19 +607,28 @@
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () { fit(); });
       ro.observe(stage);
-    } else {
-      window.addEventListener('resize', fit);
     }
 
+    /* Fit immediately, then again once layout and visibility settle. A page
+       loaded in a background tab can defer requestAnimationFrame, so react to
+       resize and visibility changes too. */
+    fit();
     requestAnimationFrame(fit);
+    window.addEventListener('resize', fit);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) fit();
+    });
+
     return { fit: fit, select: selectNode };
   }
+
+  var instances = [];
 
   function initAll() {
     document.querySelectorAll('[data-arch-diagram]').forEach(function (mount) {
       if (mount.dataset.ready) return;
       mount.dataset.ready = '1';
-      build(mount, SPEC);
+      instances.push(build(mount, SPEC));
     });
   }
 
@@ -629,5 +638,9 @@
     initAll();
   }
 
-  window.ArchDiagram = { init: initAll, spec: SPEC };
+  window.ArchDiagram = {
+    init: initAll,
+    spec: SPEC,
+    fitAll: function () { instances.forEach(function (i) { i.fit(); }); }
+  };
 })();
