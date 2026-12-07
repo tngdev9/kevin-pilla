@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kevin Uy Pilla — RAG Receptionist as-built Azure architecture: components, data flows, security posture, cost and operations.">
 <title data-i18n="docs.title">Architecture &amp; Operations — Kevin Uy Pilla</title>
-<link rel="stylesheet" href="assets/css/style.css?v=20261206">
-<link rel="stylesheet" href="assets/css/docs.css?v=20261206">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207">
+<link rel="stylesheet" href="assets/css/docs.css?v=20261207">
 </head>
 <body>
 
@@ -126,121 +126,121 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
 
       <div class="comp-grid" id="compGrid">
 
-        <article class="comp" data-search="compute vm livekit-receptionalist debian 12 standard_d4als_v7 vcpu memory private ip 172.16.0.4 public ip vnet subnet">
+        <article class="comp" data-search="compute vm livekit-receptionalist debian 12 standard_d4als_v7 vcpu memory private ip 172.16.0.4 public ip vnet subnet 计算 虚拟机 内存 专用 ip 公网 子网">
           <h4>3.1 · <span data-i18n="comp.compute">Compute</span></h4>
           <div class="sub">LIVEKIT-RECEPTIONALIST</div>
           <ul>
-            <li>Debian 12 (kernel 6.1)</li>
-            <li>Standard_D4als_v7 — 4 vCPU / 8 GB, resized from D2als_v6 (requires deallocate/start)</li>
-            <li>Private IP 172.16.0.4, static, so the load-balancer backend cannot drift</li>
-            <li>Public IP 20.211.242.214, static, SSH only</li>
-            <li>VNet vnet-australiasoutheast-1 172.16.0.0/16 · subnet snet-australiasoutheast-1 172.16.0.0/24</li>
+            <li><span class="tx-en">Debian 12 (kernel 6.1)</span><span class="tx-zh">Debian 12（内核 6.1）</span></li>
+            <li><span class="tx-en">Standard_D4als_v7 — 4 vCPU / 8 GB, resized from D2als_v6 (requires deallocate/start)</span><span class="tx-zh">Standard_D4als_v7 —— 4 vCPU / 8 GB，由 D2als_v6 扩容（需先解除分配再启动）</span></li>
+            <li><span class="tx-en">Private IP 172.16.0.4, static, so the load-balancer backend cannot drift</span><span class="tx-zh">专用 IP 172.16.0.4，静态，负载均衡后端因此不会漂移</span></li>
+            <li><span class="tx-en">Public IP 20.211.242.214, static, SSH only</span><span class="tx-zh">公网 IP 20.211.242.214，静态，仅用于 SSH</span></li>
+            <li><span class="tx-en">VNet vnet-australiasoutheast-1 172.16.0.0/16 · subnet snet-australiasoutheast-1 172.16.0.0/24</span><span class="tx-zh">虚拟网络 vnet-australiasoutheast-1 172.16.0.0/16 · 子网 snet-australiasoutheast-1 172.16.0.0/24</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="network edge load balancer standard deskroute-lb deskroute-agw-ip 4.198.105.128 nsg ports 80 443 7881 50000-50100 22 ssh">
+        <article class="comp" data-search="network edge load balancer standard deskroute-lb deskroute-agw-ip 4.198.105.128 nsg ports 80 443 7881 50000-50100 22 ssh 网络 边缘 负载均衡 端口 入站规则">
           <h4>3.2 · <span data-i18n="comp.network">Network &amp; edge</span></h4>
           <div class="sub">deskroute-lb · 4.198.105.128</div>
           <ul>
-            <li>Frontend LoadBalancerFrontEnd → backend pool lbBackend → 172.16.0.4</li>
-            <li>Rules: TCP 80→80 (probe tcp80), TCP 443→443 (probe tcp443), 15 s probe interval</li>
-            <li>NSG LIVEKIT-RECEPTIONALIST-nsg, attached to the NIC</li>
-            <li>200 Allow-LoadBalancer-Web — 80, 443 — Internet</li>
-            <li>210 Allow-LiveKit-Media — 7881, 50000-50100 — Internet</li>
-            <li>300 SSH — 22 — three /32 addresses (ISP rotates)</li>
-            <li>Deny all other inbound</li>
+            <li><span class="tx-en">Frontend LoadBalancerFrontEnd → backend pool lbBackend → 172.16.0.4</span><span class="tx-zh">前端 LoadBalancerFrontEnd → 后端池 lbBackend → 172.16.0.4</span></li>
+            <li><span class="tx-en">Rules: TCP 80→80 (probe tcp80), TCP 443→443 (probe tcp443), 15 s probe interval</span><span class="tx-zh">规则：TCP 80→80（探测 tcp80）、TCP 443→443（探测 tcp443），探测间隔 15 秒</span></li>
+            <li><span class="tx-en">NSG LIVEKIT-RECEPTIONALIST-nsg, attached to the NIC</span><span class="tx-zh">网络安全组 LIVEKIT-RECEPTIONALIST-nsg，绑定在网卡上</span></li>
+            <li><span class="tx-en">200 Allow-LoadBalancer-Web — 80, 443 — Internet</span><span class="tx-zh">200 Allow-LoadBalancer-Web —— 80、443 —— 互联网</span></li>
+            <li><span class="tx-en">210 Allow-LiveKit-Media — 7881, 50000-50100 — Internet</span><span class="tx-zh">210 Allow-LiveKit-Media —— 7881、50000-50100 —— 互联网</span></li>
+            <li><span class="tx-en">300 SSH — 22 — three /32 addresses (ISP rotates)</span><span class="tx-zh">300 SSH —— 22 —— 三个 /32 地址（运营商 IP 会变化）</span></li>
+            <li><span class="tx-en">Deny all other inbound</span><span class="tx-zh">拒绝其他所有入站流量</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="tls hostnames caddy 2.6.2 sslip.io lets encrypt http-01 certificates livekit-4-198-105-128">
+        <article class="comp" data-search="tls hostnames caddy 2.6.2 sslip.io lets encrypt http-01 certificates livekit-4-198-105-128 证书 主机名 反向代理">
           <h4>3.3 · <span data-i18n="comp.tls">TLS &amp; hostnames</span></h4>
           <div class="sub">Caddy 2.6.2 · Let’s Encrypt HTTP-01</div>
           <ul>
-            <li><code>https://4-198-105-128.sslip.io</code> — SPA + <code>/api</code> reverse proxy to 127.0.0.1:8080</li>
-            <li><code>https://livekit-4-198-105-128.sslip.io</code> — reverse_proxy 127.0.0.1:7880</li>
-            <li>Config at <code>/etc/caddy/Caddyfile</code>, admin off</li>
-            <li>With admin off, <code>systemctl reload</code> is unavailable — restart the unit</li>
-            <li>sslip.io is used because no custom domain is owned, and Google OAuth rejects <code>http://&lt;ip&gt;</code> redirect URIs</li>
+            <li><span class="tx-en"><code>https://4-198-105-128.sslip.io</code> — SPA + <code>/api</code> reverse proxy to 127.0.0.1:8080</span><span class="tx-zh"><code>https://4-198-105-128.sslip.io</code> —— 单页应用 + <code>/api</code> 反向代理到 127.0.0.1:8080</span></li>
+            <li><span class="tx-en"><code>https://livekit-4-198-105-128.sslip.io</code> — reverse_proxy 127.0.0.1:7880</span><span class="tx-zh"><code>https://livekit-4-198-105-128.sslip.io</code> —— 反向代理 127.0.0.1:7880</span></li>
+            <li><span class="tx-en">Config at <code>/etc/caddy/Caddyfile</code>, admin off</span><span class="tx-zh">配置位于 <code>/etc/caddy/Caddyfile</code>，已关闭 admin</span></li>
+            <li><span class="tx-en">With admin off, <code>systemctl reload</code> is unavailable — restart the unit</span><span class="tx-zh">关闭 admin 后无法使用 <code>systemctl reload</code>，需重启服务单元</span></li>
+            <li><span class="tx-en">sslip.io is used because no custom domain is owned, and Google OAuth rejects <code>http://&lt;ip&gt;</code> redirect URIs</span><span class="tx-zh">使用 sslip.io 是因为没有自有域名，而 Google OAuth 不接受 <code>http://&lt;ip&gt;</code> 形式的重定向 URI</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="runtime systemd docker deskroute-api deskroute-voice caddy deskroute-db livekit lk-redis lk-egress units containers ports">
+        <article class="comp" data-search="runtime systemd docker deskroute-api deskroute-voice caddy deskroute-db livekit lk-redis lk-egress units containers ports 运行时 容器 服务 端口">
           <h4>3.4 · <span data-i18n="comp.runtime">VM runtime (systemd + Docker)</span></h4>
-          <div class="sub">7 units and containers</div>
+          <div class="sub"><span class="tx-en">7 units and containers</span><span class="tx-zh">7 个服务单元与容器</span></div>
           <ul>
-            <li><code>deskroute-api</code> — pnpm start in apps/api, EnvironmentFile=apps/api/.env, port 8080</li>
-            <li><code>deskroute-voice</code> — apps/voice, worker port 8081, registers agentName: receptionist</li>
-            <li><code>caddy</code> — same host, ports 80/443</li>
-            <li><code>deskroute-db</code> — postgres:16-alpine, 127.0.0.1:5432, volume /home/azureuser/deskroute-pgdata</li>
-            <li><code>livekit</code> — livekit/livekit-server v1.13.11, 7880 loopback, 7881, UDP 50000-50100</li>
-            <li><code>lk-redis</code> — redis:7-alpine, port 6379</li>
-            <li><code>lk-egress</code> — livekit/egress, --network host, SYS_ADMIN, config ~/livekit/egress.yaml</li>
+            <li><span class="tx-en"><code>deskroute-api</code> — pnpm start in apps/api, EnvironmentFile=apps/api/.env, port 8080</span><span class="tx-zh"><code>deskroute-api</code> —— 在 apps/api 中执行 <code>pnpm start</code>，EnvironmentFile=apps/api/.env，端口 8080</span></li>
+            <li><span class="tx-en"><code>deskroute-voice</code> — apps/voice, worker port 8081, registers agentName: receptionist</span><span class="tx-zh"><code>deskroute-voice</code> —— apps/voice，worker 端口 8081，注册 agentName: receptionist</span></li>
+            <li><span class="tx-en"><code>caddy</code> — same host, ports 80/443</span><span class="tx-zh"><code>caddy</code> —— 同一主机，端口 80/443</span></li>
+            <li><span class="tx-en"><code>deskroute-db</code> — postgres:16-alpine, 127.0.0.1:5432, volume /home/azureuser/deskroute-pgdata</span><span class="tx-zh"><code>deskroute-db</code> —— postgres:16-alpine，127.0.0.1:5432，数据卷 /home/azureuser/deskroute-pgdata</span></li>
+            <li><span class="tx-en"><code>livekit</code> — livekit/livekit-server v1.13.11, 7880 loopback, 7881, UDP 50000-50100</span><span class="tx-zh"><code>livekit</code> —— livekit/livekit-server v1.13.11，7880 回环，7881，UDP 50000-50100</span></li>
+            <li><span class="tx-en"><code>lk-redis</code> — redis:7-alpine, port 6379</span><span class="tx-zh"><code>lk-redis</code> —— redis:7-alpine，端口 6379</span></li>
+            <li><span class="tx-en"><code>lk-egress</code> — livekit/egress, --network host, SYS_ADMIN, config ~/livekit/egress.yaml</span><span class="tx-zh"><code>lk-egress</code> —— livekit/egress，--network host，SYS_ADMIN，配置 ~/livekit/egress.yaml</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="data layer postgresql 16 drizzle migrations tables rag tsvector gin index rag_search ilike ts_rank_cd erp replicas">
+        <article class="comp" data-search="data layer postgresql 16 drizzle migrations tables rag tsvector gin index rag_search ilike ts_rank_cd erp replicas 数据 数据库 迁移 索引 检索 副本">
           <h4>3.5 · <span data-i18n="comp.data">Data layer</span></h4>
           <div class="sub">PostgreSQL 16 · migrations 0000–0006</div>
           <ul>
-            <li>Identity &amp; accounts: users, user_connections, agents, phone_numbers</li>
-            <li>Calls: callers, calls, escalations</li>
-            <li>Knowledge / RAG: knowledge_items, knowledge_documents, services</li>
-            <li>Scheduling: appointments, appointment_events</li>
-            <li>Governance: pending_changes (human-confirmation queue), region_metrics</li>
-            <li>ERP replicas: erp_orders, erp_shipments, erp_inventory, erp_vendors, erp_quotations</li>
-            <li>RAG: knowledge_documents holds a generated <code>tsvector</code> with a GIN index</li>
-            <li><code>rag_search(agent uuid, query text, limit int)</code> combines per-token ILIKE hit score × 0.5 with <code>ts_rank_cd</code> using the simple text configuration — the ILIKE path keeps Chinese retrieval working without zhparser</li>
-            <li>Exposed to the voice agent as the tool <code>searchCompanyData</code></li>
-            <li>ERP “connectors” (C4, SAP, Oracle, Dynamics, NetSuite) are mock adapters reading the same replica tables, renaming only status vocabulary</li>
+            <li><span class="tx-en">Identity &amp; accounts: users, user_connections, agents, phone_numbers</span><span class="tx-zh">身份与账户：users、user_connections、agents、phone_numbers</span></li>
+            <li><span class="tx-en">Calls: callers, calls, escalations</span><span class="tx-zh">通话：callers、calls、escalations</span></li>
+            <li><span class="tx-en">Knowledge / RAG: knowledge_items, knowledge_documents, services</span><span class="tx-zh">知识库 / RAG：knowledge_items、knowledge_documents、services</span></li>
+            <li><span class="tx-en">Scheduling: appointments, appointment_events</span><span class="tx-zh">预约排程：appointments、appointment_events</span></li>
+            <li><span class="tx-en">Governance: pending_changes (human-confirmation queue), region_metrics</span><span class="tx-zh">治理：pending_changes（人工确认队列）、region_metrics</span></li>
+            <li><span class="tx-en">ERP replicas: erp_orders, erp_shipments, erp_inventory, erp_vendors, erp_quotations</span><span class="tx-zh">ERP 副本表：erp_orders、erp_shipments、erp_inventory、erp_vendors、erp_quotations</span></li>
+            <li><span class="tx-en">RAG: knowledge_documents holds a generated <code>tsvector</code> with a GIN index</span><span class="tx-zh">RAG：knowledge_documents 保存生成的 <code>tsvector</code>，并建有 GIN 索引</span></li>
+            <li><span class="tx-en"><code>rag_search(agent uuid, query text, limit int)</code> combines per-token ILIKE hit score × 0.5 with <code>ts_rank_cd</code> using the simple text configuration — the ILIKE path keeps Chinese retrieval working without zhparser</span><span class="tx-zh"><code>rag_search(agent uuid, query text, limit int)</code> 使用 simple 文本配置，把逐词 ILIKE 命中分 × 0.5 与 <code>ts_rank_cd</code> 相加——ILIKE 路径让中文检索无需 zhparser 也能工作</span></li>
+            <li><span class="tx-en">Exposed to the voice agent as the tool <code>searchCompanyData</code></span><span class="tx-zh">以工具 <code>searchCompanyData</code> 暴露给语音代理</span></li>
+            <li><span class="tx-en">ERP “connectors” (C4, SAP, Oracle, Dynamics, NetSuite) are mock adapters reading the same replica tables, renaming only status vocabulary</span><span class="tx-zh">ERP「连接器」（C4、SAP、Oracle、Dynamics、NetSuite）是模拟适配器，读取同一批副本表，只重命名状态字段的取值</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="storage call sharing blob ragrecepshare7054 standard_lrs storagev2 container calls recordings sas share link days html ogg mp3">
+        <article class="comp" data-search="storage call sharing blob ragrecepshare7054 standard_lrs storagev2 container calls recordings sas share link days html ogg mp3 存储 通话分享 录音 分享链接">
           <h4>3.6 · <span data-i18n="comp.storage">Storage &amp; call sharing</span></h4>
           <div class="sub">ragrecepshare7054 · Standard_LRS</div>
           <ul>
-            <li>StorageV2, public blob access disabled, container <code>calls</code></li>
-            <li>Share artifact: one self-contained responsive HTML per call at <code>calls/{callId}.html</code></li>
-            <li>Recording: <code>recordings/{callId}.mp3</code>, written by Egress directly to Blob (R2 kept as fallback in <code>storage.ts</code>)</li>
-            <li>Link model: SAS; <code>SHARE_LINK_DAYS=0</code> sets expiry 100 years out, i.e. “does not expire”</li>
-            <li>Share page: summary, sticky audio player, AI chapters, per-line EN/ZH text, click-to-seek timeline</li>
+            <li><span class="tx-en">StorageV2, public blob access disabled, container <code>calls</code></span><span class="tx-zh">StorageV2，已禁用公共 blob 访问，容器 <code>calls</code></span></li>
+            <li><span class="tx-en">Share artifact: one self-contained responsive HTML per call at <code>calls/{callId}.html</code></span><span class="tx-zh">分享产物：每次通话生成一个自包含响应式 HTML，位于 <code>calls/{callId}.html</code></span></li>
+            <li><span class="tx-en">Recording: <code>recordings/{callId}.mp3</code>, written by Egress directly to Blob (R2 kept as fallback in <code>storage.ts</code>)</span><span class="tx-zh">录音：<code>recordings/{callId}.mp3</code>，由 Egress 直接写入 Blob（<code>storage.ts</code> 中保留 R2 作为回退）</span></li>
+            <li><span class="tx-en">Link model: SAS; <code>SHARE_LINK_DAYS=0</code> sets expiry 100 years out, i.e. “does not expire”</span><span class="tx-zh">链接模型：SAS；<code>SHARE_LINK_DAYS=0</code> 将到期时间设为 100 年后，即「不过期」</span></li>
+            <li><span class="tx-en">Share page: summary, sticky audio player, AI chapters, per-line EN/ZH text, click-to-seek timeline</span><span class="tx-zh">分享页：摘要、吸顶音频播放器、AI 章节、逐句中英文本、点击跳转时间轴</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="model layer llm openrouter deepseek assemblyai cartesia stt tts summaries chapters translation foundry azure">
+        <article class="comp" data-search="model layer llm openrouter deepseek assemblyai cartesia stt tts summaries chapters translation foundry azure 模型 语音识别 语音合成 摘要 翻译">
           <h4>3.7 · <span data-i18n="comp.model">Model layer</span></h4>
           <div class="sub">OpenRouter · AssemblyAI · Cartesia</div>
           <ul>
-            <li>Voice agent LLM: <code>LLM_PROVIDER=openrouter</code>, <code>LLM_MODEL=deepseek/deepseek-v4.1-flash</code></li>
-            <li>Summaries: <code>SUMMARY_LLM_MODEL</code>, same model</li>
-            <li>Chapters &amp; per-line translation: <code>CHAPTER_MODEL</code> inside the API process, called at publish time</li>
-            <li>STT: AssemblyAI <code>universal-3-5-pro</code> · TTS: Cartesia <code>sonic-3.5</code></li>
-            <li>Azure Foundry experiment: rag-recep-deepseek (eastus, 0 quota) and rag-recep-deepseek-se (swedencentral) deployed DeepSeek-V3.2-Speciale — currently unused</li>
+            <li><span class="tx-en">Voice agent LLM: <code>LLM_PROVIDER=openrouter</code>, <code>LLM_MODEL=deepseek/deepseek-v4.1-flash</code></span><span class="tx-zh">语音代理 LLM：<code>LLM_PROVIDER=openrouter</code>，<code>LLM_MODEL=deepseek/deepseek-v4.1-flash</code></span></li>
+            <li><span class="tx-en">Summaries: <code>SUMMARY_LLM_MODEL</code>, same model</span><span class="tx-zh">摘要：<code>SUMMARY_LLM_MODEL</code>，同一模型</span></li>
+            <li><span class="tx-en">Chapters &amp; per-line translation: <code>CHAPTER_MODEL</code> inside the API process, called at publish time</span><span class="tx-zh">章节与逐句翻译：API 进程内的 <code>CHAPTER_MODEL</code>，在发布时调用</span></li>
+            <li><span class="tx-en">STT: AssemblyAI <code>universal-3-5-pro</code> · TTS: Cartesia <code>sonic-3.5</code></span><span class="tx-zh">语音识别：AssemblyAI <code>universal-3-5-pro</code> · 语音合成：Cartesia <code>sonic-3.5</code></span></li>
+            <li><span class="tx-en">Azure Foundry experiment: rag-recep-deepseek (eastus, 0 quota) and rag-recep-deepseek-se (swedencentral) deployed DeepSeek-V3.2-Speciale — currently unused</span><span class="tx-zh">Azure Foundry 试验：rag-recep-deepseek（eastus，配额为 0）与 rag-recep-deepseek-se（swedencentral）已部署 DeepSeek-V3.2-Speciale——目前未使用</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="identity oauth microsoft entra google user_connections user.read calendars.readwrite onlinemeetings.readwrite channelmessage.send offline_access aes-256-gcm">
+        <article class="comp" data-search="identity oauth microsoft entra google user_connections user.read calendars.readwrite onlinemeetings.readwrite channelmessage.send offline_access aes-256-gcm 身份 登录 授权 令牌 加密">
           <h4>3.8 · <span data-i18n="comp.identity">Identity, OAuth &amp; integrations</span></h4>
-          <div class="sub">one account ↔ many providers</div>
+          <div class="sub"><span class="tx-en">one account ↔ many providers</span><span class="tx-zh">一个账户 ↔ 多个服务商</span></div>
           <ul>
-            <li>Microsoft Entra app “RAG Receptionist”, audience <code>AzureADandPersonalMicrosoftAccount</code></li>
-            <li>Delegated scopes: User.Read, Calendars.ReadWrite, OnlineMeetings.ReadWrite, ChannelMessage.Send, offline_access; admin consent granted; client secret valid 1 year</li>
-            <li>Redirect URIs: <code>http://localhost:8080/api/auth/microsoft/callback</code> and <code>https://4-198-105-128.sslip.io/api/auth/microsoft/callback</code></li>
-            <li>Google OAuth client <code>359283971936-…apps.googleusercontent.com</code>, consent screen “Kevin_Reception”, app in Testing</li>
-            <li>An identity already owned elsewhere is refused with <code>identity_linked_elsewhere</code></li>
-            <li>Provider OAuth tokens encrypted at rest with AES-256-GCM, key derived from AUTH_SECRET</li>
+            <li><span class="tx-en">Microsoft Entra app “RAG Receptionist”, audience <code>AzureADandPersonalMicrosoftAccount</code></span><span class="tx-zh">Microsoft Entra 应用「RAG Receptionist」，受众 <code>AzureADandPersonalMicrosoftAccount</code></span></li>
+            <li><span class="tx-en">Delegated scopes: User.Read, Calendars.ReadWrite, OnlineMeetings.ReadWrite, ChannelMessage.Send, offline_access; admin consent granted; client secret valid 1 year</span><span class="tx-zh">委托权限：User.Read、Calendars.ReadWrite、OnlineMeetings.ReadWrite、ChannelMessage.Send、offline_access；已授予管理员同意；客户端密钥有效期 1 年</span></li>
+            <li><span class="tx-en">Redirect URIs: <code>http://localhost:8080/api/auth/microsoft/callback</code> and <code>https://4-198-105-128.sslip.io/api/auth/microsoft/callback</code></span><span class="tx-zh">重定向 URI：<code>http://localhost:8080/api/auth/microsoft/callback</code> 与 <code>https://4-198-105-128.sslip.io/api/auth/microsoft/callback</code></span></li>
+            <li><span class="tx-en">Google OAuth client <code>359283971936-…apps.googleusercontent.com</code>, consent screen “Kevin_Reception”, app in Testing</span><span class="tx-zh">Google OAuth 客户端 <code>359283971936-…apps.googleusercontent.com</code>，同意屏幕「Kevin_Reception」，应用处于 Testing 状态</span></li>
+            <li><span class="tx-en">An identity already owned elsewhere is refused with <code>identity_linked_elsewhere</code></span><span class="tx-zh">若身份已绑定到其他账户，会以 <code>identity_linked_elsewhere</code> 拒绝</span></li>
+            <li><span class="tx-en">Provider OAuth tokens encrypted at rest with AES-256-GCM, key derived from AUTH_SECRET</span><span class="tx-zh">各服务商 OAuth 令牌使用 AES-256-GCM 静态加密，密钥由 AUTH_SECRET 派生</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="telephony sip trunk phone number livekit disclosure language audit 2026-11-v2 tagalog filipino">
+        <article class="comp" data-search="telephony sip trunk phone number livekit disclosure language audit 2026-11-v2 tagalog filipino 电话 中继 号码 告知 语言 审计">
           <h4>3.9 · <span data-i18n="comp.telephony">Telephony</span></h4>
-          <div class="sub">no SIP block installed</div>
+          <div class="sub"><span class="tx-en">no SIP block installed</span><span class="tx-zh">未安装 SIP 模块</span></div>
           <ul>
-            <li>LiveKit is self-hosted without a SIP block — no trunk, no routable number</li>
-            <li>Demo number <code>+63 2 8555 0142</code> is a manual placeholder</li>
-            <li>No outbound dialler exists in the codebase</li>
-            <li>Every call opens with a trilingual (EN / ZH / TL) AI + recording disclosure, then a trilingual language question</li>
-            <li>Disclosure version is stamped on the call row as an audit trail (<code>2026-11-v2</code>, <code>2026-11-norec-v2</code>)</li>
+            <li><span class="tx-en">LiveKit is self-hosted without a SIP block — no trunk, no routable number</span><span class="tx-zh">自托管 LiveKit 未安装 SIP 模块——没有中继，也没有可拨打的号码</span></li>
+            <li><span class="tx-en">Demo number <code>+63 2 8555 0142</code> is a manual placeholder</span><span class="tx-zh">演示号码 <code>+63 2 8555 0142</code> 是手工占位</span></li>
+            <li><span class="tx-en">No outbound dialler exists in the codebase</span><span class="tx-zh">代码库中没有外呼拨号器</span></li>
+            <li><span class="tx-en">Every call opens with a trilingual (EN / ZH / TL) AI + recording disclosure, then a trilingual language question</span><span class="tx-zh">每通电话先播放三语（英 / 中 / 菲）AI 与录音告知，再以三种语言询问所需语言</span></li>
+            <li><span class="tx-en">Disclosure version is stamped on the call row as an audit trail (<code>2026-11-v2</code>, <code>2026-11-norec-v2</code>)</span><span class="tx-zh">告知版本号写入通话记录作为审计线索（<code>2026-11-v2</code>、<code>2026-11-norec-v2</code>）</span></li>
           </ul>
         </article>
 
@@ -262,29 +262,29 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
 
         <div class="tabpanel" role="tabpanel" id="flow-call" aria-labelledby="tab-call">
           <ol>
-            <li>Caller reaches the LiveKit room — browser test today, SIP once a trunk exists.</li>
-            <li><code>deskroute-voice</code> worker joins as <code>agentName: receptionist</code> and plays the disclosure and language question.</li>
-            <li>Speech → text → LLM turn, with <code>searchCompanyData</code> available for company knowledge.</li>
-            <li>Side effects (booking, escalation, record edits) go through the API; data mutations enter <code>pending_changes</code> for in-app human confirmation.</li>
-            <li>Egress joins audio-only and writes <code>recordings/{callId}.mp3</code> straight to Blob.</li>
-            <li>On hang-up the recording key is stored on the <code>calls</code> row.</li>
+            <li><span class="tx-en">Caller reaches the LiveKit room — browser test today, SIP once a trunk exists.</span><span class="tx-zh">主叫进入 LiveKit 房间——目前用浏览器测试，有中继后改用 SIP。</span></li>
+            <li><span class="tx-en"><code>deskroute-voice</code> worker joins as <code>agentName: receptionist</code> and plays the disclosure and language question.</span><span class="tx-zh"><code>deskroute-voice</code> worker 以 <code>agentName: receptionist</code> 加入，播放告知语与语言询问。</span></li>
+            <li><span class="tx-en">Speech → text → LLM turn, with <code>searchCompanyData</code> available for company knowledge.</span><span class="tx-zh">语音 → 文本 → LLM 回合，可调用 <code>searchCompanyData</code> 查询公司知识。</span></li>
+            <li><span class="tx-en">Side effects (booking, escalation, record edits) go through the API; data mutations enter <code>pending_changes</code> for in-app human confirmation.</span><span class="tx-zh">副作用（预约、升级、记录修改）经由 API 处理；数据变更进入 <code>pending_changes</code>，等待应用内人工确认。</span></li>
+            <li><span class="tx-en">Egress joins audio-only and writes <code>recordings/{callId}.mp3</code> straight to Blob.</span><span class="tx-zh">Egress 以纯音频方式加入，把 <code>recordings/{callId}.mp3</code> 直接写入 Blob。</span></li>
+            <li><span class="tx-en">On hang-up the recording key is stored on the <code>calls</code> row.</span><span class="tx-zh">挂断后，录音键写入 <code>calls</code> 行。</span></li>
           </ol>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="flow-share" aria-labelledby="tab-share" hidden>
           <ol>
-            <li>API runs chapters and per-line translation through the chapter model.</li>
-            <li>Renders one self-contained HTML file and uploads it as <code>calls/{callId}.html</code>.</li>
-            <li>Returns a SAS URL for the page and the audio, on the same long horizon.</li>
-            <li>Revocation is only possible by deleting the blob or rotating the storage key.</li>
+            <li><span class="tx-en">API runs chapters and per-line translation through the chapter model.</span><span class="tx-zh">API 通过章节模型生成章节与逐句翻译。</span></li>
+            <li><span class="tx-en">Renders one self-contained HTML file and uploads it as <code>calls/{callId}.html</code>.</span><span class="tx-zh">渲染单个自包含 HTML 文件，并上传为 <code>calls/{callId}.html</code>。</span></li>
+            <li><span class="tx-en">Returns a SAS URL for the page and the audio, on the same long horizon.</span><span class="tx-zh">返回页面与音频的 SAS URL，有效期同样很长。</span></li>
+            <li><span class="tx-en">Revocation is only possible by deleting the blob or rotating the storage key.</span><span class="tx-zh">只能通过删除 blob 或轮换存储密钥来撤销。</span></li>
           </ol>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="flow-life" aria-labelledby="tab-life" hidden>
           <ul>
-            <li>The VM is intended to be off unless it is being worked on; uptime is manual — <code>az vm start</code> / <code>az vm deallocate</code> — not autoscaled.</li>
-            <li>Terraform is available in the repo for resizing disks when the OS disk or ephemeral space needs to grow.</li>
-            <li>Because the private IP is static, the load-balancer backend survives stop/start cycles without reconfiguration.</li>
+            <li><span class="tx-en">The VM is intended to be off unless it is being worked on; uptime is manual — <code>az vm start</code> / <code>az vm deallocate</code> — not autoscaled.</span><span class="tx-zh">除非正在使用，虚拟机默认关机；开机由人工执行——<code>az vm start</code> / <code>az vm deallocate</code>——不自动扩缩容。</span></li>
+            <li><span class="tx-en">Terraform is available in the repo for resizing disks when the OS disk or ephemeral space needs to grow.</span><span class="tx-zh">仓库中提供 Terraform，可在系统盘或临时盘需要扩容时调整磁盘大小。</span></li>
+            <li><span class="tx-en">Because the private IP is static, the load-balancer backend survives stop/start cycles without reconfiguration.</span><span class="tx-zh">由于专用 IP 是静态的，负载均衡后端在停机/启动后无需重新配置。</span></li>
           </ul>
         </div>
       </div>
@@ -295,24 +295,52 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
       <h2><span class="num">05</span><span data-i18n="sec.kicker">Security posture</span></h2>
       <h3 data-i18n="sec.implemented">Implemented</h3>
       <ul>
-        <li>SSH: key-only, IP-allowlisted (three /32 entries), password authentication disabled</li>
-        <li>Sessions: HMAC-SHA256 signed HttpOnly cookie <code>dr_session</code>, 30 days, SameSite=Lax, Secure when WEB_URL is https</li>
-        <li>Provider OAuth tokens: AES-256-GCM at rest, key derived from AUTH_SECRET (32+ chars)</li>
-        <li>Blob: anonymous access disabled, SAS-only access</li>
-        <li>Origin push disabled — the git remote push URL is set to <code>DISABLED_NO_PUSH</code>; fetch still works</li>
+        <li><span class="tx-en">SSH: key-only, IP-allowlisted (three /32 entries), password authentication disabled</span><span class="tx-zh">SSH：仅密钥登录，按 IP 白名单（三个 /32 条目），已禁用密码认证</span></li>
+        <li><span class="tx-en">Sessions: HMAC-SHA256 signed HttpOnly cookie <code>dr_session</code>, 30 days, SameSite=Lax, Secure when WEB_URL is https</span><span class="tx-zh">会话：HMAC-SHA256 签名的 HttpOnly Cookie <code>dr_session</code>，30 天，SameSite=Lax，WEB_URL 为 https 时启用 Secure</span></li>
+        <li><span class="tx-en">Provider OAuth tokens: AES-256-GCM at rest, key derived from AUTH_SECRET (32+ chars)</span><span class="tx-zh">服务商 OAuth 令牌：静态 AES-256-GCM 加密，密钥由 AUTH_SECRET（32 位以上）派生</span></li>
+        <li><span class="tx-en">Blob: anonymous access disabled, SAS-only access</span><span class="tx-zh">Blob：已禁用匿名访问，仅支持 SAS 访问</span></li>
+        <li><span class="tx-en">Origin push disabled — the git remote push URL is set to <code>DISABLED_NO_PUSH</code>; fetch still works</span><span class="tx-zh">已禁用源站推送——git 远端的 push URL 设为 <code>DISABLED_NO_PUSH</code>；fetch 仍可用</span></li>
       </ul>
 
       <h3 data-i18n="sec.risks">Open risks / known gaps</h3>
       <table>
         <thead><tr><th data-i18n="sec.risk">Risk</th><th data-i18n="sec.impact">Impact</th><th data-i18n="sec.mitigation">Mitigation path</th></tr></thead>
         <tbody>
-          <tr><td>Indefinite share links</td><td>Cannot be revoked by time</td><td>Delete blob or rotate storage key</td></tr>
-          <tr><td>Origin has a public IP</td><td>LB cannot be the only ingress</td><td>Remove public IP, use Bastion / NAT</td></tr>
-          <tr><td>Single VM, no redundancy</td><td>Host loss = full outage</td><td>Move to Container Apps / AKS + managed Postgres</td></tr>
-          <tr><td>Blob-only recording durability</td><td>Recording loss if blob deleted</td><td>Enable soft delete + versioning</td></tr>
-          <tr><td>No CI/CD</td><td>Manual deploys, drift risk</td><td>Pipeline: build → test → release</td></tr>
-          <tr><td>Single-tenant demo posture</td><td>Not multi-tenant hardened</td><td>Per-tenant schema / RBAC before onboarding real customers</td></tr>
-          <tr><td>LLM via OpenRouter</td><td>Third-party data processing</td><td>Move to Azure OpenAI / Foundry (quota blocks today)</td></tr>
+          <tr>
+            <td><span class="tx-en">Indefinite share links</span><span class="tx-zh">分享链接永不过期</span></td>
+            <td><span class="tx-en">Cannot be revoked by time</span><span class="tx-zh">无法按时间撤销</span></td>
+            <td><span class="tx-en">Delete blob or rotate storage key</span><span class="tx-zh">删除 blob 或轮换存储密钥</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Origin has a public IP</span><span class="tx-zh">源站有公网 IP</span></td>
+            <td><span class="tx-en">LB cannot be the only ingress</span><span class="tx-zh">负载均衡无法成为唯一入口</span></td>
+            <td><span class="tx-en">Remove public IP, use Bastion / NAT</span><span class="tx-zh">移除公网 IP，改用 Bastion / NAT</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Single VM, no redundancy</span><span class="tx-zh">单台虚拟机，无冗余</span></td>
+            <td><span class="tx-en">Host loss = full outage</span><span class="tx-zh">主机故障即全站中断</span></td>
+            <td><span class="tx-en">Move to Container Apps / AKS + managed Postgres</span><span class="tx-zh">迁移到 Container Apps / AKS + 托管 Postgres</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Blob-only recording durability</span><span class="tx-zh">录音仅存于 Blob</span></td>
+            <td><span class="tx-en">Recording loss if blob deleted</span><span class="tx-zh">blob 被删则录音丢失</span></td>
+            <td><span class="tx-en">Enable soft delete + versioning</span><span class="tx-zh">启用软删除 + 版本控制</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">No CI/CD</span><span class="tx-zh">无 CI/CD</span></td>
+            <td><span class="tx-en">Manual deploys, drift risk</span><span class="tx-zh">手工部署，存在漂移风险</span></td>
+            <td><span class="tx-en">Pipeline: build → test → release</span><span class="tx-zh">流水线：构建 → 测试 → 发布</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Single-tenant demo posture</span><span class="tx-zh">单租户演示定位</span></td>
+            <td><span class="tx-en">Not multi-tenant hardened</span><span class="tx-zh">未做多租户加固</span></td>
+            <td><span class="tx-en">Per-tenant schema / RBAC before onboarding real customers</span><span class="tx-zh">接入真实客户前实现按租户 schema / RBAC</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">LLM via OpenRouter</span><span class="tx-zh">LLM 经 OpenRouter 调用</span></td>
+            <td><span class="tx-en">Third-party data processing</span><span class="tx-zh">第三方数据处理</span></td>
+            <td><span class="tx-en">Move to Azure OpenAI / Foundry (quota blocks today)</span><span class="tx-zh">迁移到 Azure OpenAI / Foundry（目前受配额限制）</span></td>
+          </tr>
         </tbody>
       </table>
     </section>
@@ -323,12 +351,30 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
       <table>
         <thead><tr><th data-i18n="cost.item">Item</th><th data-i18n="cost.figure">Figure</th></tr></thead>
         <tbody>
-          <tr><td>Load Balancer Standard</td><td>$0.025/hr ≈ $18/mo</td></tr>
-          <tr><td>App Gateway Basic</td><td>Unavailable (Generation_1 retired)</td></tr>
-          <tr><td>App Gateway Standard_v2</td><td>$0.28/hr ≈ $204/mo</td></tr>
-          <tr><td>Bastion Basic</td><td>$0.19/hr ≈ $139/mo</td></tr>
-          <tr><td>Front Door Standard</td><td>$35/mo base + $0.01125/10K req + $0.13–0.17/GB</td></tr>
-          <tr><td>VM D4als_v7 + Blob</td><td>Metered; trial subscription with <code>spendingLimit: On</code></td></tr>
+          <tr>
+            <td><span class="tx-en">Load Balancer Standard</span><span class="tx-zh">负载均衡 Standard</span></td>
+            <td><span class="tx-en">$0.025/hr ≈ $18/mo</span><span class="tx-zh">每小时 $0.025 ≈ 每月 $18</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">App Gateway Basic</span><span class="tx-zh">应用网关 Basic</span></td>
+            <td><span class="tx-en">Unavailable (Generation_1 retired)</span><span class="tx-zh">不可用（Generation_1 已退役）</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">App Gateway Standard_v2</span><span class="tx-zh">应用网关 Standard_v2</span></td>
+            <td><span class="tx-en">$0.28/hr ≈ $204/mo</span><span class="tx-zh">每小时 $0.28 ≈ 每月 $204</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Bastion Basic</span><span class="tx-zh">Bastion Basic</span></td>
+            <td><span class="tx-en">$0.19/hr ≈ $139/mo</span><span class="tx-zh">每小时 $0.19 ≈ 每月 $139</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">Front Door Standard</span><span class="tx-zh">Front Door Standard</span></td>
+            <td><span class="tx-en">$35/mo base + $0.01125/10K req + $0.13–0.17/GB</span><span class="tx-zh">基础 $35/月 + 每万次请求 $0.01125 + 每 GB $0.13–0.17</span></td>
+          </tr>
+          <tr>
+            <td><span class="tx-en">VM D4als_v7 + Blob</span><span class="tx-zh">虚拟机 D4als_v7 + Blob</span></td>
+            <td><span class="tx-en">Metered; trial subscription with <code>spendingLimit: On</code></span><span class="tx-zh">按用量计费；试用订阅已开启 <code>spendingLimit: On</code></span></td>
+          </tr>
         </tbody>
       </table>
       <p data-i18n="cost.note">The design intentionally stays on an L4 load balancer + Caddy: a WAF-capable App Gateway or Front Door would multiply the monthly bill without changing the demo’s capability.</p>
@@ -351,9 +397,9 @@ sudo systemctl restart caddy   # reload is unavailable with `admin off`</code></
 
       <h3 data-i18n="deploy.verify">Verification pattern</h3>
       <ul>
-        <li>Mint a session cookie with <code>AUTH_SECRET</code> and call admin endpoints using <code>node --env-file=.env</code></li>
-        <li>Health: <code>systemctl status deskroute-api deskroute-voice caddy</code>; <code>docker ps</code> for livekit, lk-redis, lk-egress, deskroute-db</li>
-        <li>Voice worker re-registration is required after configuration changes</li>
+        <li><span class="tx-en">Mint a session cookie with <code>AUTH_SECRET</code> and call admin endpoints using <code>node --env-file=.env</code></span><span class="tx-zh">用 <code>AUTH_SECRET</code> 签发会话 Cookie，并通过 <code>node --env-file=.env</code> 调用管理端点</span></li>
+        <li><span class="tx-en">Health: <code>systemctl status deskroute-api deskroute-voice caddy</code>; <code>docker ps</code> for livekit, lk-redis, lk-egress, deskroute-db</span><span class="tx-zh">健康检查：<code>systemctl status deskroute-api deskroute-voice caddy</code>；用 <code>docker ps</code> 查看 livekit、lk-redis、lk-egress、deskroute-db</span></li>
+        <li><span class="tx-en">Voice worker re-registration is required after configuration changes</span><span class="tx-zh">配置变更后需要重新注册语音 worker</span></li>
       </ul>
 
       <h3 data-i18n="deploy.lifecycle">Start / stop</h3>
@@ -365,11 +411,10 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
     <section class="doc-section" id="notbuilt">
       <h2><span class="num">08</span><span data-i18n="notbuilt.title">Not built yet</span></h2>
       <ul>
-        <li><strong>SIP trunk / real phone number</strong> — the recorder is armed but produces no file until a call carries audio</li>
-        <li><strong>Excel-style editor and Power BI export</strong> surfaces</li>
-        <li><strong>Full i18n</strong> — translation is chrome-level, not exhaustive; body copy on several pages remains English</li>
-        <li><strong>Azure-hosted models in the live path</strong> — Foundry deployments exist but are unused</li>
-        <li><strong>Multi-region / HA</strong> — single host by design for the demo</li>
+        <li><span class="tx-en"><strong>SIP trunk / real phone number</strong> — the recorder is armed but produces no file until a call carries audio</span><span class="tx-zh"><strong>SIP 中继 / 真实电话号码</strong>——录制器已就绪，但在有真实语音通话前不会产出文件</span></li>
+        <li><span class="tx-en"><strong>Excel-style editor and Power BI export</strong> surfaces</span><span class="tx-zh"><strong>类似 Excel 的编辑器与 Power BI 导出</strong>界面</span></li>
+        <li><span class="tx-en"><strong>Azure-hosted models in the live path</strong> — Foundry deployments exist but are unused</span><span class="tx-zh"><strong>实时链路中的 Azure 托管模型</strong>——Foundry 部署已存在但未启用</span></li>
+        <li><span class="tx-en"><strong>Multi-region / HA</strong> — single host by design for the demo</span><span class="tx-zh"><strong>多区域 / 高可用</strong>——演示版刻意采用单主机</span></li>
       </ul>
     </section>
 
@@ -379,15 +424,15 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
       <table>
         <thead><tr><th data-i18n="app.type">Type</th><th data-i18n="app.name">Name</th></tr></thead>
         <tbody>
-          <tr><td>Resource group</td><td><code>DESKROUTE</code></td></tr>
-          <tr><td>VM</td><td><code>LIVEKIT-RECEPTIONALIST</code></td></tr>
-          <tr><td>VNet / subnet</td><td><code>vnet-australiasoutheast-1</code> / <code>snet-australiasoutheast-1</code></td></tr>
-          <tr><td>Load balancer</td><td><code>deskroute-lb</code> (<code>deskroute-agw-ip</code>)</td></tr>
-          <tr><td>NSG</td><td><code>LIVEKIT-RECEPTIONALIST-nsg</code></td></tr>
-          <tr><td>Storage account</td><td><code>ragrecepshare7054</code></td></tr>
-          <tr><td>Entra app</td><td>RAG Receptionist</td></tr>
-          <tr><td>Foundry deployments</td><td><code>rag-recep-deepseek</code>, <code>rag-recep-deepseek-se</code></td></tr>
-          <tr><td>Public endpoints</td><td><code>4.198.105.128</code> (LB), <code>20.211.242.214</code> (SSH)</td></tr>
+          <tr><td><span class="tx-en">Resource group</span><span class="tx-zh">资源组</span></td><td><code>DESKROUTE</code></td></tr>
+          <tr><td><span class="tx-en">VM</span><span class="tx-zh">虚拟机</span></td><td><code>LIVEKIT-RECEPTIONALIST</code></td></tr>
+          <tr><td><span class="tx-en">VNet / subnet</span><span class="tx-zh">虚拟网络 / 子网</span></td><td><code>vnet-australiasoutheast-1</code> / <code>snet-australiasoutheast-1</code></td></tr>
+          <tr><td><span class="tx-en">Load balancer</span><span class="tx-zh">负载均衡器</span></td><td><code>deskroute-lb</code> (<code>deskroute-agw-ip</code>)</td></tr>
+          <tr><td><span class="tx-en">NSG</span><span class="tx-zh">网络安全组</span></td><td><code>LIVEKIT-RECEPTIONALIST-nsg</code></td></tr>
+          <tr><td><span class="tx-en">Storage account</span><span class="tx-zh">存储账户</span></td><td><code>ragrecepshare7054</code></td></tr>
+          <tr><td><span class="tx-en">Entra app</span><span class="tx-zh">Entra 应用</span></td><td>RAG Receptionist</td></tr>
+          <tr><td><span class="tx-en">Foundry deployments</span><span class="tx-zh">Foundry 部署</span></td><td><code>rag-recep-deepseek</code>, <code>rag-recep-deepseek-se</code></td></tr>
+          <tr><td><span class="tx-en">Public endpoints</span><span class="tx-zh">公网端点</span></td><td><code>4.198.105.128</code> (LB), <code>20.211.242.214</code> (SSH)</td></tr>
         </tbody>
       </table>
     </section>
@@ -398,17 +443,17 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
       <table>
         <thead><tr><th data-i18n="app.layer">Layer</th><th data-i18n="app.tech">Technology</th><th data-i18n="app.managed">Managed by</th></tr></thead>
         <tbody>
-          <tr><td>Edge</td><td>Azure Load Balancer Standard</td><td>Azure</td></tr>
-          <tr><td>TLS / proxy</td><td>Caddy 2.6</td><td>VM (systemd)</td></tr>
-          <tr><td>App API</td><td>Node + pnpm (<code>apps/api</code>)</td><td>VM (systemd)</td></tr>
-          <tr><td>Voice agent</td><td>LiveKit Agents (<code>apps/voice</code>)</td><td>VM (systemd)</td></tr>
-          <tr><td>Media / SFU</td><td>LiveKit Server v1.13.11 (self-hosted)</td><td>Docker</td></tr>
-          <tr><td>Job coordination</td><td>Redis 7</td><td>Docker</td></tr>
-          <tr><td>Recording</td><td>LiveKit Egress</td><td>Docker (host net)</td></tr>
-          <tr><td>Database</td><td>PostgreSQL 16</td><td>Docker</td></tr>
-          <tr><td>Object storage</td><td>Azure Blob Storage</td><td>Azure</td></tr>
-          <tr><td>LLM / STT / TTS</td><td>OpenRouter + LiveKit plugin providers</td><td>External</td></tr>
-          <tr><td>Identity</td><td>Microsoft Entra ID, Google OAuth</td><td>Azure / Google</td></tr>
+          <tr><td><span class="tx-en">Edge</span><span class="tx-zh">边缘</span></td><td>Azure Load Balancer Standard</td><td>Azure</td></tr>
+          <tr><td><span class="tx-en">TLS / proxy</span><span class="tx-zh">TLS / 代理</span></td><td>Caddy 2.6</td><td><span class="tx-en">VM (systemd)</span><span class="tx-zh">虚拟机（systemd）</span></td></tr>
+          <tr><td><span class="tx-en">App API</span><span class="tx-zh">应用 API</span></td><td>Node + pnpm (<code>apps/api</code>)</td><td><span class="tx-en">VM (systemd)</span><span class="tx-zh">虚拟机（systemd）</span></td></tr>
+          <tr><td><span class="tx-en">Voice agent</span><span class="tx-zh">语音代理</span></td><td>LiveKit Agents (<code>apps/voice</code>)</td><td><span class="tx-en">VM (systemd)</span><span class="tx-zh">虚拟机（systemd）</span></td></tr>
+          <tr><td><span class="tx-en">Media / SFU</span><span class="tx-zh">媒体 / SFU</span></td><td>LiveKit Server v1.13.11 (<span class="tx-en">self-hosted</span><span class="tx-zh">自托管</span>)</td><td>Docker</td></tr>
+          <tr><td><span class="tx-en">Job coordination</span><span class="tx-zh">任务调度</span></td><td>Redis 7</td><td>Docker</td></tr>
+          <tr><td><span class="tx-en">Recording</span><span class="tx-zh">录音</span></td><td>LiveKit Egress</td><td><span class="tx-en">Docker (host net)</span><span class="tx-zh">Docker（host 网络）</span></td></tr>
+          <tr><td><span class="tx-en">Database</span><span class="tx-zh">数据库</span></td><td>PostgreSQL 16</td><td>Docker</td></tr>
+          <tr><td><span class="tx-en">Object storage</span><span class="tx-zh">对象存储</span></td><td>Azure Blob Storage</td><td>Azure</td></tr>
+          <tr><td>LLM / STT / TTS</td><td>OpenRouter + <span class="tx-en">LiveKit plugin providers</span><span class="tx-zh">LiveKit 插件服务商</span></td><td><span class="tx-en">External</span><span class="tx-zh">外部</span></td></tr>
+          <tr><td><span class="tx-en">Identity</span><span class="tx-zh">身份</span></td><td>Microsoft Entra ID, Google OAuth</td><td>Azure / Google</td></tr>
         </tbody>
       </table>
     </section>
@@ -421,8 +466,8 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
   <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
 </footer>
 
-<script src="assets/js/main.js?v=20261206"></script>
-<script src="assets/js/docs.js?v=20261206"></script>
-<script src="assets/js/diagram.js?v=20261206"></script>
+<script src="assets/js/main.js?v=20261207"></script>
+<script src="assets/js/docs.js?v=20261207"></script>
+<script src="assets/js/diagram.js?v=20261207"></script>
 </body>
 </html>

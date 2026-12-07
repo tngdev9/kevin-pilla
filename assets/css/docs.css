@@ -306,6 +306,12 @@
   .diagram-hint { display: none; }
 }
 
+/* ------------------------------------------------- bilingual body copy */
+/* Docs prose ships both languages in the markup; the html[lang] attribute
+   (set by main.js) decides which one is visible. */
+html[lang="en"] .tx-zh,
+html[lang="zh"] .tx-en { display: none; }
+
 @media print {
   .topbar, .doc-toc, .doc-progress, .diagram-toolbar, .diagram-legend,
   .diagram-panel, footer, .doc-actions, .filterbar { display: none !important; }

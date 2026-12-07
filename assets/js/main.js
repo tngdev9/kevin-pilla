@@ -6,6 +6,7 @@
     en: {
       'nav.home': 'Home',
       'nav.demo': 'Demo Videos',
+      'nav.projects': 'Projects',
       'nav.docs': 'Documentation',
       'nav.github': 'GitHub →',
       'site.title': 'Kevin Uy Pilla — AI Voice Receptionist & Cloud Systems Engineer',
@@ -147,6 +148,7 @@
     zh: {
       'nav.home': '首页',
       'nav.demo': '演示视频',
+      'nav.projects': '项目',
       'nav.docs': '文档',
       'nav.github': 'GitHub →',
       'site.title': 'Kevin Uy Pilla (杨松林) — AI 语音前台与云端工程师',

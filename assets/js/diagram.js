@@ -232,6 +232,264 @@
     media: 'Media plane'
   };
 
+  var KIND_LABEL_ZH = {
+    external: '外部',
+    azure: 'Azure 托管',
+    proxy: 'TLS / 代理',
+    app: '应用',
+    data: '数据存储',
+    media: '媒体平面'
+  };
+
+  var UI = {
+    en: {
+      diagram: 'Interactive architecture diagram',
+      hint: 'Drag to pan · scroll to zoom · click a component',
+      empty: 'Select a component in the diagram to see what it does.',
+      close: 'Close details',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      fit: 'Fit',
+      fitTitle: 'Fit to view',
+      fullscreen: 'Toggle fullscreen',
+      fullscreenTitle: 'Fullscreen'
+    },
+    zh: {
+      diagram: '交互式架构图',
+      hint: '拖动平移 · 滚轮缩放 · 点击组件',
+      empty: '在图中选择一个组件，查看它的作用。',
+      close: '关闭详情',
+      zoomIn: '放大',
+      zoomOut: '缩小',
+      fit: '适应',
+      fitTitle: '适应视图',
+      fullscreen: '切换全屏',
+      fullscreenTitle: '全屏'
+    }
+  };
+
+  function isZh() {
+    return document.documentElement.lang === 'zh';
+  }
+
+  function ui() { return UI[isZh() ? 'zh' : 'en']; }
+
+  function kindLabel(kind) {
+    return (isZh() ? KIND_LABEL_ZH[kind] : KIND_LABEL[kind]) || kind;
+  }
+
+  /* --------------------------------------------------- Mandarin overlay */
+
+  var ZH = {
+    groups: {
+      'g-internet': '公网',
+      'g-edge': 'Azure 边缘',
+      'g-vm': '虚拟机 · LIVEKIT-RECEPTIONALIST · 172.16.0.4 · Standard_D4als_v7 · Debian 12',
+      'g-blob': 'Azure Blob 存储',
+      'g-providers': '外部服务商'
+    },
+    nodes: {
+      users: {
+        title: '来电者与浏览器',
+        sub: ['来电 · Web 应用'],
+        details: [
+          '所有请求都从这里进入——一通电话，或浏览器打开单页应用。',
+          '该主机上没有公开的宣传站点；两种入口都是需要认证的演示流量。',
+          '通话在 LiveKit 房间中落地。在接入 SIP 中继之前，通话由浏览器加入。'
+        ]
+      },
+      lb: {
+        title: '负载均衡 Standard',
+        sub: ['deskroute-lb · 4.198.105.128', 'TCP 80 → 80 · TCP 443 → 443'],
+        details: [
+          '公网前端 deskroute-agw-ip = 4.198.105.128，后端池 lbBackend → 172.16.0.4。',
+          '健康探测 tcp80 与 tcp443 每 15 秒执行一次。',
+          '仅四层：它保留客户端源 IP，因此无法把源站锁定为负载均衡地址。',
+          '网络安全组 LIVEKIT-RECEPTIONALIST-nsg 允许 80/443（优先级 200）、7881 与 UDP 50000-50100（210）、来自三个 /32 地址的 SSH 22（300），其余一律拒绝。'
+        ]
+      },
+      caddy: {
+        title: 'Caddy 2.6.2',
+        sub: ['TLS · Let’s Encrypt HTTP-01'],
+        details: [
+          '终止 TLS，并把 /api 反向代理到 127.0.0.1:8080。',
+          '以 admin off 运行，因此无法使用 systemctl reload——改为重启服务单元。',
+          '证书通过负载均衡走 HTTP-01，为 sslip.io 主机名签发。',
+          '使用 sslip.io 是因为没有自有域名，而 Google OAuth 不接受 http://<ip> 形式的重定向 URI。'
+        ]
+      },
+      api: {
+        title: 'deskroute-api',
+        sub: ['systemd · :8080 · Node + pnpm'],
+        details: [
+          '面向通话、聊天、预约、连接器、指标与知识的 HTTP API。',
+          '通过 EnvironmentFile 从 apps/api/.env 加载密钥。',
+          '把分享产物发布到 Blob 并返回 SAS URL。',
+          '数据变更进入 pending_changes 队列，等待应用内人工确认。'
+        ]
+      },
+      voice: {
+        title: 'deskroute-voice',
+        sub: ['systemd · :8081 worker', 'agentName: receptionist'],
+        details: [
+          'LiveKit Agents worker：加入房间、播放三语告知语并处理对话回合。',
+          '链路：语音 → 文本（AssemblyAI）→ LLM 回合（OpenRouter）→ 语音（Cartesia）。',
+          '把 searchCompanyData 暴露为工具，使回答基于已存记录。',
+          '每次配置变更后都必须向 LiveKit 重新注册。'
+        ]
+      },
+      spa: {
+        title: '单页应用（静态构建）',
+        sub: ['Vite 构建 · VITE_API_URL=/api', '由 Caddy file_server 提供'],
+        details: [
+          '由 apps/web 构建的单页应用，以静态文件形式由 Caddy 提供。',
+          '与 API 同源通信，因此没有 CORS 暴露面。',
+          '界面语言开关只影响界面文案：通话记录始终保留实际所说的语言。'
+        ]
+      },
+      pg: {
+        title: 'PostgreSQL 16',
+        sub: ['Docker · 127.0.0.1:5432', '数据卷 deskroute-pgdata'],
+        details: [
+          '单实例，本地数据卷，通过 Drizzle 执行迁移 0000–0006。',
+          '身份：users、user_connections、agents、phone_numbers。',
+          '通话：callers、calls、escalations。排程：appointments、appointment_events。',
+          '知识：knowledge_items、knowledge_documents、services，带 tsvector + GIN 索引。',
+          'ERP 副本：erp_orders、erp_shipments、erp_inventory、erp_vendors、erp_quotations。'
+        ]
+      },
+      livekit: {
+        title: 'LiveKit Server',
+        sub: ['v1.13.11 · :7880 / :7881', 'UDP 50000-50100'],
+        details: [
+          '自托管 SFU，未安装 SIP 模块——因此没有中继，也没有可拨打的号码。',
+          'rtc.tcp_port 7881，rtc.port_range 50000-50100，use_external_ip true。',
+          '房间是语音 worker 与主叫真正相遇的地方。',
+          'API 密钥保存在 creds.env，绝不写入本文档。'
+        ]
+      },
+      egress: {
+        title: 'LiveKit Egress',
+        sub: ['--network host · SYS_ADMIN', '纯音频录制器'],
+        details: [
+          '在代理开口前以纯音频参与者身份加入房间，避免录音被截断。',
+          '把 recordings/{callId}.mp3 直接写入 Azure Blob。',
+          '挂断后，录音键写入 calls 行。',
+          '配置位于 ~/livekit/egress.yaml。'
+        ]
+      },
+      redis: {
+        title: 'Redis 7',
+        sub: ['Docker · :6379 · 任务调度'],
+        details: [
+          '支撑 LiveKit worker 注册与任务分发。',
+          'LiveKit 容器通过 172.17.0.1:6379 访问。',
+          '丢失它只会停止新的房间任务，已写入 Blob 的录音不受影响。'
+        ]
+      },
+      blob: {
+        title: 'Azure Blob · ragrecepshare7054',
+        sub: ['Standard_LRS · StorageV2 · 已关闭匿名访问'],
+        details: [
+          '容器 calls 同时存放媒体与分享页面。',
+          '每次通话一个自包含 HTML：calls/{callId}.html；录音：recordings/{callId}.mp3。',
+          '仅通过 SAS 访问。SHARE_LINK_DAYS=0 将到期时间设为约 100 年后。',
+          '只能通过删除 blob 或轮换存储密钥来撤销。'
+        ]
+      },
+      llm: {
+        title: 'OpenRouter',
+        sub: ['LLM_MODEL=deepseek-v4.1-flash'],
+        details: [
+          '提供语音代理的推理回合与摘要模型。',
+          '发布时用于生成章节与逐句翻译。',
+          '未解风险：第三方数据处理。缓解路径是配额允许后迁移到 Azure OpenAI / Foundry。'
+        ]
+      },
+      stt: {
+        title: 'AssemblyAI',
+        sub: ['universal-3-5-pro'],
+        details: [
+          '实时通话的流式语音识别。',
+          '输出中间与最终转写；只有最终结果会被保存并在之后翻译。'
+        ]
+      },
+      tts: {
+        title: 'Cartesia',
+        sub: ['sonic-3.5'],
+        details: [
+          '为代理回复提供语音合成。',
+          '音色选择让前台在英语、普通话和他加禄语之间保持一致。'
+        ]
+      },
+      idp: {
+        title: 'Entra ID + Google',
+        sub: ['OAuth · 一个账户 ↔ 多个服务商'],
+        details: [
+          'Microsoft 应用「RAG Receptionist」，受众 AzureADandPersonalMicrosoftAccount，委托权限 User.Read、Calendars.ReadWrite、OnlineMeetings.ReadWrite、ChannelMessage.Send、offline_access。',
+          'Google OAuth 客户端 359283971936-…，同意屏幕「Kevin_Reception」，应用仍处于 Testing。',
+          '账户模型通过 user_connections 实现一个账户对应多个服务商；已归属他处的身份会以 identity_linked_elsewhere 拒绝。',
+          '服务商令牌使用 AES-256-GCM 静态加密，密钥由 AUTH_SECRET 派生。'
+        ]
+      }
+    },
+    edges: {
+      'users->lb': 'HTTPS / 通话',
+      'lb->caddy': 'TCP 80 / 443',
+      'caddy->spa': '',
+      'caddy->api': '/api',
+      'api->pg': 'SQL',
+      'voice->pg': 'SQL',
+      'voice->livekit': '加入房间',
+      'livekit->redis': '任务',
+      'livekit->egress': '音频',
+      'egress->blob': '录音',
+      'api->blob': '分享页',
+      'voice->llm': '回合',
+      'voice->stt': '语音',
+      'voice->tts': '回复',
+      'api->idp': 'OAuth'
+    }
+  };
+
+  function copy(obj) {
+    var out = {};
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k];
+    }
+    return out;
+  }
+
+  /* Returns a shallow copy of the spec with Mandarin strings where known. */
+  function localized(spec) {
+    if (!isZh()) return spec;
+    return {
+      width: spec.width,
+      height: spec.height,
+      groups: spec.groups.map(function (g) {
+        var c = copy(g);
+        if (ZH.groups[g.id]) c.label = ZH.groups[g.id];
+        return c;
+      }),
+      nodes: spec.nodes.map(function (n) {
+        var c = copy(n);
+        var z = ZH.nodes[n.id];
+        if (z) {
+          if (z.title) c.title = z.title;
+          if (z.sub) c.sub = z.sub;
+          if (z.details) c.details = z.details;
+        }
+        return c;
+      }),
+      edges: spec.edges.map(function (e) {
+        var c = copy(e);
+        var z = ZH.edges[e.from + '->' + e.to];
+        if (e.label && z) c.label = z;
+        return c;
+      })
+    };
+  }
+
   /* ------------------------------------------------------------- geometry */
 
   function center(n) { return { x: n.x + n.w / 2, y: n.y + n.h / 2 }; }
@@ -265,6 +523,7 @@
 
   function build(root, spec) {
     var state = { scale: 1, tx: 0, ty: 0, selected: null, nodes: {} };
+    var t = ui();
 
     root.classList.add('diagram');
     root.innerHTML = '';
@@ -274,7 +533,7 @@
 
     var hint = document.createElement('span');
     hint.className = 'diagram-hint';
-    hint.textContent = 'Drag to pan · scroll to zoom · click a component';
+    hint.textContent = t.hint;
 
     var tools = document.createElement('div');
     tools.className = 'diagram-tools';
@@ -298,7 +557,7 @@
       width: '100%',
       height: '100%',
       role: 'group',
-      'aria-label': 'Interactive architecture diagram'
+      'aria-label': t.diagram
     });
 
     var defs = el('defs');
@@ -419,7 +678,7 @@
     var panel = document.createElement('aside');
     panel.className = 'diagram-panel';
     panel.setAttribute('aria-live', 'polite');
-    panel.innerHTML = '<p class="diagram-panel-empty">Select a component in the diagram to see what it does.</p>';
+    panel.innerHTML = '<p class="diagram-panel-empty">' + t.empty + '</p>';
 
     function selectNode(id) {
       state.selected = id;
@@ -432,7 +691,7 @@
       panel.innerHTML = '';
       var badge = document.createElement('span');
       badge.className = 'diagram-panel-badge kind-' + n.kind;
-      badge.textContent = KIND_LABEL[n.kind] || n.kind;
+      badge.textContent = kindLabel(n.kind);
       var h = document.createElement('h3');
       h.textContent = n.title;
       var sub = document.createElement('p');
@@ -447,7 +706,7 @@
       var close = document.createElement('button');
       close.type = 'button';
       close.className = 'diagram-panel-close';
-      close.setAttribute('aria-label', 'Close details');
+      close.setAttribute('aria-label', t.close);
       close.textContent = '×';
       close.addEventListener('click', function () { clearSelection(); });
 
@@ -464,7 +723,7 @@
       Object.keys(state.nodes).forEach(function (k) { state.nodes[k].classList.remove('is-selected'); });
       highlight(null);
       panel.classList.remove('has-content');
-      panel.innerHTML = '<p class="diagram-panel-empty">Select a component in the diagram to see what it does.</p>';
+      panel.innerHTML = '<p class="diagram-panel-empty">' + t.empty + '</p>';
     }
 
     function neighbours(id) {
@@ -568,16 +827,16 @@
       zoomAt(Math.exp(-ev.deltaY * 0.0016), ev.clientX - r.left, ev.clientY - r.top);
     }, { passive: false });
 
-    tool('+', 'Zoom in', 'Zoom in', function () {
+    tool('+', t.zoomIn, t.zoomIn, function () {
       var r = stage.getBoundingClientRect();
       zoomAt(1.25, r.width / 2, r.height / 2);
     });
-    tool('−', 'Zoom out', 'Zoom out', function () {
+    tool('−', t.zoomOut, t.zoomOut, function () {
       var r = stage.getBoundingClientRect();
       zoomAt(1 / 1.25, r.width / 2, r.height / 2);
     });
-    tool('Fit', 'Fit diagram to view', 'Fit to view', fit);
-    tool('⛶', 'Toggle fullscreen', 'Fullscreen', function () {
+    tool(t.fit, t.fitTitle, t.fitTitle, fit);
+    tool('⛶', t.fullscreen, t.fullscreenTitle, function () {
       if (document.fullscreenElement) document.exitFullscreen();
       else if (root.requestFullscreen) root.requestFullscreen();
     });
@@ -596,7 +855,7 @@
       var sw = document.createElement('i');
       sw.className = 'swatch kind-' + k;
       item.appendChild(sw);
-      item.appendChild(document.createTextNode(KIND_LABEL[k]));
+      item.appendChild(document.createTextNode(kindLabel(k)));
       legend.appendChild(item);
     });
 
@@ -628,9 +887,18 @@
     document.querySelectorAll('[data-arch-diagram]').forEach(function (mount) {
       if (mount.dataset.ready) return;
       mount.dataset.ready = '1';
-      instances.push(build(mount, SPEC));
+      instances.push(build(mount, localized(SPEC)));
     });
   }
+
+  /* Rebuild with the other language when the site language changes. */
+  document.addEventListener('langchange', function () {
+    instances.length = 0;
+    document.querySelectorAll('[data-arch-diagram]').forEach(function (mount) {
+      delete mount.dataset.ready;
+    });
+    initAll();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAll);
@@ -641,6 +909,7 @@
   window.ArchDiagram = {
     init: initAll,
     spec: SPEC,
+    localize: localized,
     fitAll: function () { instances.forEach(function (i) { i.fit(); }); }
   };
 })();
