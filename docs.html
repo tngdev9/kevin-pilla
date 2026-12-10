@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kevin Uy Pilla — RAG Receptionist as-built Azure architecture: components, data flows, security posture, cost and operations.">
 <title data-i18n="docs.title">Architecture &amp; Operations — Kevin Uy Pilla</title>
-<link rel="stylesheet" href="assets/css/style.css?v=20261207">
-<link rel="stylesheet" href="assets/css/docs.css?v=20261207">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210">
+<link rel="stylesheet" href="assets/css/docs.css?v=20261210">
 </head>
 <body>
 
@@ -66,7 +66,6 @@
       <li><a href="#security" data-i18n="docs.s5.nav">Security posture</a></li>
       <li><a href="#cost" data-i18n="docs.s6.nav">Cost snapshot</a></li>
       <li><a href="#deploy" data-i18n="docs.s7.nav">Deployment &amp; operations</a></li>
-      <li><a href="#notbuilt" data-i18n="docs.s8.nav">Not built yet</a></li>
       <li><a href="#appendix-a" data-i18n="docs.apa.nav">Appendix A — named resources</a></li>
       <li><a href="#appendix-b" data-i18n="docs.apb.nav">Appendix B — service map</a></li>
     </ol>
@@ -110,7 +109,7 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
 
       <div class="callout">
         <strong data-i18n="docs.s2.note.t">Why one host?</strong>
-        <span data-i18n="docs.s2.note.b">The demo optimises for a reproducible build and a small bill, not for redundancy. Every trade-off that follows — no HA, no CI/CD, a public origin IP — is a direct consequence of that choice and is listed under known gaps.</span>
+        <span data-i18n="docs.s2.note.b">The demo optimises for a reproducible build and a small bill, not for redundancy. Every trade-off that follows — no HA, no CI/CD, a public origin IP — is a direct consequence of that choice.</span>
       </div>
     </section>
 
@@ -302,47 +301,6 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
         <li><span class="tx-en">Origin push disabled — the git remote push URL is set to <code>DISABLED_NO_PUSH</code>; fetch still works</span><span class="tx-zh">已禁用源站推送——git 远端的 push URL 设为 <code>DISABLED_NO_PUSH</code>；fetch 仍可用</span></li>
       </ul>
 
-      <h3 data-i18n="sec.risks">Open risks / known gaps</h3>
-      <table>
-        <thead><tr><th data-i18n="sec.risk">Risk</th><th data-i18n="sec.impact">Impact</th><th data-i18n="sec.mitigation">Mitigation path</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="tx-en">Indefinite share links</span><span class="tx-zh">分享链接永不过期</span></td>
-            <td><span class="tx-en">Cannot be revoked by time</span><span class="tx-zh">无法按时间撤销</span></td>
-            <td><span class="tx-en">Delete blob or rotate storage key</span><span class="tx-zh">删除 blob 或轮换存储密钥</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">Origin has a public IP</span><span class="tx-zh">源站有公网 IP</span></td>
-            <td><span class="tx-en">LB cannot be the only ingress</span><span class="tx-zh">负载均衡无法成为唯一入口</span></td>
-            <td><span class="tx-en">Remove public IP, use Bastion / NAT</span><span class="tx-zh">移除公网 IP，改用 Bastion / NAT</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">Single VM, no redundancy</span><span class="tx-zh">单台虚拟机，无冗余</span></td>
-            <td><span class="tx-en">Host loss = full outage</span><span class="tx-zh">主机故障即全站中断</span></td>
-            <td><span class="tx-en">Move to Container Apps / AKS + managed Postgres</span><span class="tx-zh">迁移到 Container Apps / AKS + 托管 Postgres</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">Blob-only recording durability</span><span class="tx-zh">录音仅存于 Blob</span></td>
-            <td><span class="tx-en">Recording loss if blob deleted</span><span class="tx-zh">blob 被删则录音丢失</span></td>
-            <td><span class="tx-en">Enable soft delete + versioning</span><span class="tx-zh">启用软删除 + 版本控制</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">No CI/CD</span><span class="tx-zh">无 CI/CD</span></td>
-            <td><span class="tx-en">Manual deploys, drift risk</span><span class="tx-zh">手工部署，存在漂移风险</span></td>
-            <td><span class="tx-en">Pipeline: build → test → release</span><span class="tx-zh">流水线：构建 → 测试 → 发布</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">Single-tenant demo posture</span><span class="tx-zh">单租户演示定位</span></td>
-            <td><span class="tx-en">Not multi-tenant hardened</span><span class="tx-zh">未做多租户加固</span></td>
-            <td><span class="tx-en">Per-tenant schema / RBAC before onboarding real customers</span><span class="tx-zh">接入真实客户前实现按租户 schema / RBAC</span></td>
-          </tr>
-          <tr>
-            <td><span class="tx-en">LLM via OpenRouter</span><span class="tx-zh">LLM 经 OpenRouter 调用</span></td>
-            <td><span class="tx-en">Third-party data processing</span><span class="tx-zh">第三方数据处理</span></td>
-            <td><span class="tx-en">Move to Azure OpenAI / Foundry (quota blocks today)</span><span class="tx-zh">迁移到 Azure OpenAI / Foundry（目前受配额限制）</span></td>
-          </tr>
-        </tbody>
-      </table>
     </section>
 
     <!-- 6 -->
@@ -407,17 +365,6 @@ sudo systemctl restart caddy   # reload is unavailable with `admin off`</code></
 az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
     </section>
 
-    <!-- 8 -->
-    <section class="doc-section" id="notbuilt">
-      <h2><span class="num">08</span><span data-i18n="notbuilt.title">Not built yet</span></h2>
-      <ul>
-        <li><span class="tx-en"><strong>SIP trunk / real phone number</strong> — the recorder is armed but produces no file until a call carries audio</span><span class="tx-zh"><strong>SIP 中继 / 真实电话号码</strong>——录制器已就绪，但在有真实语音通话前不会产出文件</span></li>
-        <li><span class="tx-en"><strong>Excel-style editor and Power BI export</strong> surfaces</span><span class="tx-zh"><strong>类似 Excel 的编辑器与 Power BI 导出</strong>界面</span></li>
-        <li><span class="tx-en"><strong>Azure-hosted models in the live path</strong> — Foundry deployments exist but are unused</span><span class="tx-zh"><strong>实时链路中的 Azure 托管模型</strong>——Foundry 部署已存在但未启用</span></li>
-        <li><span class="tx-en"><strong>Multi-region / HA</strong> — single host by design for the demo</span><span class="tx-zh"><strong>多区域 / 高可用</strong>——演示版刻意采用单主机</span></li>
-      </ul>
-    </section>
-
     <!-- A -->
     <section class="doc-section" id="appendix-a">
       <h2><span class="num">A</span><span data-i18n="appA.title">Named resources</span></h2>
@@ -466,8 +413,8 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
   <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
 </footer>
 
-<script src="assets/js/main.js?v=20261207"></script>
-<script src="assets/js/docs.js?v=20261207"></script>
-<script src="assets/js/diagram.js?v=20261207"></script>
+<script src="assets/js/main.js?v=20261210"></script>
+<script src="assets/js/docs.js?v=20261210"></script>
+<script src="assets/js/diagram.js?v=20261210"></script>
 </body>
 </html>

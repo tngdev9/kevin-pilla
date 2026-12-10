@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kevin Uy Pilla — RAG Receptionist demo videos: English and Mandarin cuts, extended tour.">
+<meta name="description" content="Kevin Uy Pilla — RAG Receptionist demo videos: English and Mandarin cuts, a real booking clip, extended tour.">
 <title data-i18n="projects.title">Project Demos — Kevin Uy Pilla</title>
-<link rel="stylesheet" href="assets/css/style.css?v=20261207">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210">
 </head>
 <body>
 
@@ -92,6 +92,51 @@
     </div>
   </section>
 
+  <section class="section" id="booking">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="booking.kicker">Booking &amp; Calendar</div>
+        <h2 data-i18n="booking.title">A Real Booking, End to End</h2>
+        <p data-i18n-html="booking.desc">The agent checks the calendar while the caller is on the line, writes the appointment through the MCP <code>book_appointment</code> tool, and the reload shows it in the calendar.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card video-en" data-lang="en">
+          <div class="video-ratio">
+            <video poster="demo/booking-en.jpg" preload="metadata" controls>
+              <source src="demo/booking-en.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="booking.en.title">Booking — English</h3>
+            <p data-i18n-html="booking.en.desc">An empty week, a real MCP <code>book_appointment</code> call, then a reload: Ana Reyes, Friday 10:00, Confirmed.</p>
+            <div class="video-meta">
+              <span>23 s · 1440×900</span>
+              <span>0.5 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+        <article class="video-card video-zh" data-lang="zh">
+          <div class="video-ratio">
+            <video poster="demo/booking-zh.jpg" preload="metadata" controls>
+              <source src="demo/booking-zh.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="booking.zh.title">预约演示 — 中文</h3>
+            <p data-i18n-html="booking.zh.desc">空白日历 → 真实调用 MCP <code>book_appointment</code> → 刷新后显示 Ana Reyes，周五上午 10:00，已确认。</p>
+            <div class="video-meta">
+              <span>27 s · 1440×900</span>
+              <span>0.5 MB</span>
+              <span>H.264 + AAC</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="notice" data-i18n-html="notice.booking"><strong>Not a mock:</strong> the appointment is a real row in Postgres, written by the MCP <code>book_appointment</code> tool while the page sat open. The reload is a real reload of the live app; only the narration is synthetic.</div>
+    </div>
+  </section>
+
   <section class="section" id="tour">
     <div class="wrap">
       <div class="section-head">
@@ -166,6 +211,6 @@
     <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
   </footer>
 
-<script src="assets/js/main.js?v=20261207"></script>
+<script src="assets/js/main.js?v=20261210"></script>
 </body>
 </html>
