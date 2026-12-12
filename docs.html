@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kevin Uy Pilla — RAG Receptionist as-built Azure architecture: components, data flows, security posture, cost and operations.">
 <title data-i18n="docs.title">Architecture &amp; Operations — Kevin Uy Pilla</title>
-<link rel="stylesheet" href="assets/css/style.css?v=20261213">
-<link rel="stylesheet" href="assets/css/docs.css?v=20261213">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214">
+<link rel="stylesheet" href="assets/css/docs.css?v=20261214">
 </head>
 <body>
 
@@ -35,14 +35,14 @@
   <p class="sub" data-i18n="docs.hero.sub">As-built reference for the RAG Receptionist: the edge, the single-VM runtime, the Postgres retrieval layer, blob-backed call sharing, identity, security posture and operations.</p>
 
   <div class="doc-meta">
-    <span class="doc-chip"><span class="dot-live"></span> <span data-i18n="docs.chip.asbuilt">As-built · verified live</span></span>
+    <span class="doc-chip"><span class="dot-live"></span> <span data-i18n="docs.chip.asbuilt">As-built · verified at build time</span></span>
     <span class="doc-chip">australiasoutheast</span>
     <span class="doc-chip">DESKROUTE</span>
     <span class="doc-chip" data-i18n="docs.chip.updated">Updated 19 Nov 2026</span>
   </div>
 
   <div class="doc-actions">
-    <a href="demo/architecture.pdf?v=20261213" class="btn btn-primary" target="_blank" rel="noopener">
+    <a href="demo/architecture.pdf?v=20261214" class="btn btn-primary" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span data-i18n="docs.action.pdf">Download PDF (English)</span>
     </a>
@@ -50,7 +50,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       <span data-i18n="docs.action.print">Print this page</span>
     </button>
-    <a href="https://4-198-105-128.sslip.io" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="docs.action.live">Open the live app</a>
   </div>
 </section>
 
@@ -94,7 +93,7 @@
       <noscript>
         <pre>Internet callers / browsers
         |
-[ Load Balancer Standard · 4.198.105.128 ]  TCP 80 / 443
+[ Load Balancer Standard · public IP ]  TCP 80 / 443
         |
 NSG: 80,443 · 7881 · 50000-50100 · 22
         |
@@ -132,14 +131,14 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
             <li><span class="tx-en">Debian 12 (kernel 6.1)</span><span class="tx-zh">Debian 12（内核 6.1）</span></li>
             <li><span class="tx-en">Standard_D4als_v7 — 4 vCPU / 8 GB, resized from D2als_v6 (requires deallocate/start)</span><span class="tx-zh">Standard_D4als_v7 —— 4 vCPU / 8 GB，由 D2als_v6 扩容（需先解除分配再启动）</span></li>
             <li><span class="tx-en">Private IP 172.16.0.4, static, so the load-balancer backend cannot drift</span><span class="tx-zh">专用 IP 172.16.0.4，静态，负载均衡后端因此不会漂移</span></li>
-            <li><span class="tx-en">Public IP 20.211.242.214, static, SSH only</span><span class="tx-zh">公网 IP 20.211.242.214，静态，仅用于 SSH</span></li>
+            <li><span class="tx-en">Static public IP, SSH only</span><span class="tx-zh">静态公网 IP，仅用于 SSH</span></li>
             <li><span class="tx-en">VNet vnet-australiasoutheast-1 172.16.0.0/16 · subnet snet-australiasoutheast-1 172.16.0.0/24</span><span class="tx-zh">虚拟网络 vnet-australiasoutheast-1 172.16.0.0/16 · 子网 snet-australiasoutheast-1 172.16.0.0/24</span></li>
           </ul>
         </article>
 
-        <article class="comp" data-search="network edge load balancer standard deskroute-lb deskroute-agw-ip 4.198.105.128 nsg ports 80 443 7881 50000-50100 22 ssh 网络 边缘 负载均衡 端口 入站规则">
+        <article class="comp" data-search="network edge load balancer standard deskroute-lb deskroute-agw-ip public-ip nsg ports 80 443 7881 50000-50100 22 ssh 网络 边缘 负载均衡 端口 入站规则">
           <h4>3.2 · <span data-i18n="comp.network">Network &amp; edge</span></h4>
-          <div class="sub">deskroute-lb · 4.198.105.128</div>
+          <div class="sub">deskroute-lb · public IP</div>
           <ul>
             <li><span class="tx-en">Frontend LoadBalancerFrontEnd → backend pool lbBackend → 172.16.0.4</span><span class="tx-zh">前端 LoadBalancerFrontEnd → 后端池 lbBackend → 172.16.0.4</span></li>
             <li><span class="tx-en">Rules: TCP 80→80 (probe tcp80), TCP 443→443 (probe tcp443), 15 s probe interval</span><span class="tx-zh">规则：TCP 80→80（探测 tcp80）、TCP 443→443（探测 tcp443），探测间隔 15 秒</span></li>
@@ -151,12 +150,12 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
           </ul>
         </article>
 
-        <article class="comp" data-search="tls hostnames caddy 2.6.2 sslip.io lets encrypt http-01 certificates livekit-4-198-105-128 证书 主机名 反向代理">
+        <article class="comp" data-search="tls hostnames caddy 2.6.2 sslip.io lets encrypt http-01 certificates livekit 主机名 证书 主机名 反向代理">
           <h4>3.3 · <span data-i18n="comp.tls">TLS &amp; hostnames</span></h4>
           <div class="sub">Caddy 2.6.2 · Let’s Encrypt HTTP-01</div>
           <ul>
-            <li><span class="tx-en"><code>https://4-198-105-128.sslip.io</code> — SPA + <code>/api</code> reverse proxy to 127.0.0.1:8080</span><span class="tx-zh"><code>https://4-198-105-128.sslip.io</code> —— 单页应用 + <code>/api</code> 反向代理到 127.0.0.1:8080</span></li>
-            <li><span class="tx-en"><code>https://livekit-4-198-105-128.sslip.io</code> — reverse_proxy 127.0.0.1:7880</span><span class="tx-zh"><code>https://livekit-4-198-105-128.sslip.io</code> —— 反向代理 127.0.0.1:7880</span></li>
+            <li><span class="tx-en"><code>https://&lt;app-host&gt;</code> — SPA + <code>/api</code> reverse proxy to 127.0.0.1:8080</span><span class="tx-zh"><code>https://&lt;app-host&gt;</code> —— 单页应用 + <code>/api</code> 反向代理到 127.0.0.1:8080</span></li>
+            <li><span class="tx-en"><code>https://livekit.&lt;app-host&gt;</code> — reverse_proxy 127.0.0.1:7880</span><span class="tx-zh"><code>https://livekit.&lt;app-host&gt;</code> —— 反向代理 127.0.0.1:7880</span></li>
             <li><span class="tx-en">Config at <code>/etc/caddy/Caddyfile</code>, admin off</span><span class="tx-zh">配置位于 <code>/etc/caddy/Caddyfile</code>，已关闭 admin</span></li>
             <li><span class="tx-en">With admin off, <code>systemctl reload</code> is unavailable — restart the unit</span><span class="tx-zh">关闭 admin 后无法使用 <code>systemctl reload</code>，需重启服务单元</span></li>
             <li><span class="tx-en">sslip.io is used because no custom domain is owned, and Google OAuth rejects <code>http://&lt;ip&gt;</code> redirect URIs</span><span class="tx-zh">使用 sslip.io 是因为没有自有域名，而 Google OAuth 不接受 <code>http://&lt;ip&gt;</code> 形式的重定向 URI</span></li>
@@ -224,7 +223,7 @@ NSG: 80,443 · 7881 · 50000-50100 · 22
           <ul>
             <li><span class="tx-en">Microsoft Entra app “RAG Receptionist”, audience <code>AzureADandPersonalMicrosoftAccount</code></span><span class="tx-zh">Microsoft Entra 应用「RAG Receptionist」，受众 <code>AzureADandPersonalMicrosoftAccount</code></span></li>
             <li><span class="tx-en">Delegated scopes: User.Read, Calendars.ReadWrite, OnlineMeetings.ReadWrite, ChannelMessage.Send, offline_access; admin consent granted; client secret valid 1 year</span><span class="tx-zh">委托权限：User.Read、Calendars.ReadWrite、OnlineMeetings.ReadWrite、ChannelMessage.Send、offline_access；已授予管理员同意；客户端密钥有效期 1 年</span></li>
-            <li><span class="tx-en">Redirect URIs: <code>http://localhost:8080/api/auth/microsoft/callback</code> and <code>https://4-198-105-128.sslip.io/api/auth/microsoft/callback</code></span><span class="tx-zh">重定向 URI：<code>http://localhost:8080/api/auth/microsoft/callback</code> 与 <code>https://4-198-105-128.sslip.io/api/auth/microsoft/callback</code></span></li>
+            <li><span class="tx-en">Redirect URIs: <code>http://localhost:8080/api/auth/microsoft/callback</code> and <code>https://&lt;app-host&gt;/api/auth/microsoft/callback</code></span><span class="tx-zh">重定向 URI：<code>http://localhost:8080/api/auth/microsoft/callback</code> 与 <code>https://&lt;app-host&gt;/api/auth/microsoft/callback</code></span></li>
             <li><span class="tx-en">Google OAuth client <code>359283971936-…apps.googleusercontent.com</code>, consent screen “Kevin_Reception”, app in Testing</span><span class="tx-zh">Google OAuth 客户端 <code>359283971936-…apps.googleusercontent.com</code>，同意屏幕「Kevin_Reception」，应用处于 Testing 状态</span></li>
             <li><span class="tx-en">An identity already owned elsewhere is refused with <code>identity_linked_elsewhere</code></span><span class="tx-zh">若身份已绑定到其他账户，会以 <code>identity_linked_elsewhere</code> 拒绝</span></li>
             <li><span class="tx-en">Provider OAuth tokens encrypted at rest with AES-256-GCM, key derived from AUTH_SECRET</span><span class="tx-zh">各服务商 OAuth 令牌使用 AES-256-GCM 静态加密，密钥由 AUTH_SECRET 派生</span></li>
@@ -379,7 +378,7 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
           <tr><td><span class="tx-en">Storage account</span><span class="tx-zh">存储账户</span></td><td><code>ragrecepshare7054</code></td></tr>
           <tr><td><span class="tx-en">Entra app</span><span class="tx-zh">Entra 应用</span></td><td>RAG Receptionist</td></tr>
           <tr><td><span class="tx-en">Foundry deployments</span><span class="tx-zh">Foundry 部署</span></td><td><code>rag-recep-deepseek</code>, <code>rag-recep-deepseek-se</code></td></tr>
-          <tr><td><span class="tx-en">Public endpoints</span><span class="tx-zh">公网端点</span></td><td><code>4.198.105.128</code> (LB), <code>20.211.242.214</code> (SSH)</td></tr>
+          <tr><td><span class="tx-en">Public endpoints</span><span class="tx-zh">公网端点</span></td><td><span class="tx-en">load balancer public IP; VM public IP for SSH (allowlisted)</span><span class="tx-zh">负载均衡公网 IP；用于 SSH 的虚拟机公网 IP（已加白名单）</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -413,8 +412,8 @@ az vm start      -g DESKROUTE -n LIVEKIT-RECEPTIONALIST</code></pre>
   <br><small data-i18n="footer.source">Demo data only — no production credentials</small>
 </footer>
 
-<script src="assets/js/main.js?v=20261213"></script>
-<script src="assets/js/docs.js?v=20261213"></script>
-<script src="assets/js/diagram.js?v=20261213"></script>
+<script src="assets/js/main.js?v=20261214"></script>
+<script src="assets/js/docs.js?v=20261214"></script>
+<script src="assets/js/diagram.js?v=20261214"></script>
 </body>
 </html>

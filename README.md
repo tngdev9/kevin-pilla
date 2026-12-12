@@ -46,8 +46,8 @@ All media assets are served from Azure Blob (`ragrecepshare7054`) with read-only
 ## Live Endpoints
 
 The site links to your live Azure deployment:
-- **App**: `https://4-198-105-128.sslip.io`
-- **LiveKit**: `https://livekit-4-198-105-128.sslip.io`
+- **App / LiveKit**: the `sslip.io` hostnames above the load balancer — retired
+  (the Azure subscription behind the deployment is disabled)
 
 ## Features
 

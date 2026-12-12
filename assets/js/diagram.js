@@ -45,9 +45,9 @@
         id: 'lb', group: 'g-edge', kind: 'azure',
         x: 420, y: 110, w: 340, h: 52,
         title: 'Load Balancer Standard',
-        sub: ['deskroute-lb · 4.198.105.128', 'TCP 80 → 80 · TCP 443 → 443'],
+        sub: ['deskroute-lb · public IP', 'TCP 80 → 80 · TCP 443 → 443'],
         details: [
-          'Public frontend deskroute-agw-ip = 4.198.105.128, backend pool lbBackend → 172.16.0.4.',
+          'Public frontend deskroute-agw-ip, backend pool lbBackend → 172.16.0.4.',
           'Health probes tcp80 and tcp443 run on a 15 s interval.',
           'Layer 4 only: it preserves the client source IP, so the origin cannot be locked to the LB address.',
           'NSG LIVEKIT-RECEPTIONALIST-nsg allows 80/443 (priority 200), 7881 + UDP 50000-50100 (210), SSH 22 from three /32 addresses (300), deny everything else.'
@@ -61,7 +61,7 @@
         details: [
           'Terminates TLS and reverse-proxies /api to 127.0.0.1:8080.',
           'Runs with admin off, so systemctl reload is unavailable — restart the unit instead.',
-          'Certificates are issued through the load balancer via HTTP-01 for the sslip.io hostnames.',
+          'Certificates are issued through the load balancer via HTTP-01 for the public hostnames.',
           'sslip.io is used because no custom domain is owned, and Google OAuth rejects http://<ip> redirect URIs.'
         ]
       },
@@ -300,9 +300,9 @@
       },
       lb: {
         title: '负载均衡 Standard',
-        sub: ['deskroute-lb · 4.198.105.128', 'TCP 80 → 80 · TCP 443 → 443'],
+        sub: ['deskroute-lb · public IP', 'TCP 80 → 80 · TCP 443 → 443'],
         details: [
-          '公网前端 deskroute-agw-ip = 4.198.105.128，后端池 lbBackend → 172.16.0.4。',
+          '公网前端 deskroute-agw-ip，后端池 lbBackend → 172.16.0.4。',
           '健康探测 tcp80 与 tcp443 每 15 秒执行一次。',
           '仅四层：它保留客户端源 IP，因此无法把源站锁定为负载均衡地址。',
           '网络安全组 LIVEKIT-RECEPTIONALIST-nsg 允许 80/443（优先级 200）、7881 与 UDP 50000-50100（210）、来自三个 /32 地址的 SSH 22（300），其余一律拒绝。'
@@ -314,7 +314,7 @@
         details: [
           '终止 TLS，并把 /api 反向代理到 127.0.0.1:8080。',
           '以 admin off 运行，因此无法使用 systemctl reload——改为重启服务单元。',
-          '证书通过负载均衡走 HTTP-01，为 sslip.io 主机名签发。',
+          '证书通过负载均衡走 HTTP-01，为公网主机名签发。',
           '使用 sslip.io 是因为没有自有域名，而 Google OAuth 不接受 http://<ip> 形式的重定向 URI。'
         ]
       },
